@@ -53,7 +53,7 @@
 
 <main>
   <section id="pricing" class="section section-white">
-    <div class="wrap">
+    <div class="wrap offers">
       <div class="offer">
         <p class="eyebrow">Launch offer</p>
         <p class="offer-price"><strong>$29</strong> first week</p>
@@ -65,6 +65,13 @@
           <li>No lock-in contract</li>
         </ul>
         <a href="#signup" class="btn btn-red">Claim launch offer</a>
+      </div>
+      <div class="offer offer-referral">
+        <p class="eyebrow">Referral offer</p>
+        <p class="offer-price"><strong>1 week</strong> free</p>
+        <p class="offer-then">Refer a friend to Melita Bikes and claim a free week of hire.</p>
+        <p class="offer-limit">[REFERRAL TERMS, e.g. when the free week applies]</p>
+        <a href="#signup" class="btn btn-light">Refer a friend</a>
       </div>
     </div>
   </section>
@@ -150,6 +157,7 @@
         </label>
         <label>Suburb<input type="text" name="suburb" autocomplete="address-level2" required></label>
         <label>Preferred start date<input type="date" name="start-date" required></label>
+        <label>Referred by (optional)<input type="text" name="referred-by" autocomplete="off" placeholder="Name of the rider who referred you"></label>
         <button type="submit" class="btn btn-red">Claim launch offer</button>
         <p class="form-note" id="form-note" role="status">Sign-ups will open closer to launch.</p>
       </form>

@@ -246,7 +246,33 @@ h2 {
 .offer-price strong { display: block; font-weight: 800; font-size: clamp(72px, 14vw, 120px); color: var(--red); letter-spacing: -0.04em; }
 .offer-then { margin: 12px 0 0; font-size: 20px; font-weight: 600; }
 .offer-limit { margin: 4px 0 0; color: var(--muted); }
-.offer .btn { margin-top: 28px; }
+
+/* Launch + referral cards: side by side and equal height on desktop, stacked below 768px. */
+.offers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.offers .offer {
+  max-width: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* The line above the button keeps a 28px gap; margin-top: auto pins the button
+   to the card bottom so both buttons line up when the cards stretch. */
+.offers .offer > :nth-last-child(2) { margin-bottom: 28px; }
+.offers .offer .btn { margin-top: auto; align-self: center; }
+@media (max-width: 767px) {
+  .offers { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Referral card: same shape and type scale as the launch card, dark background. */
+.offer-referral { background: var(--black); border-color: var(--black); color: var(--white); }
+.offer-referral .eyebrow { color: var(--white); }
+.offer-referral .offer-price strong { color: var(--white); }
+.offer-referral .offer-limit { color: var(--field); }
+
 .pills {
   display: flex;
   flex-wrap: wrap;
