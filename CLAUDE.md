@@ -54,6 +54,7 @@ Update an agent's file when a lesson applies to it specifically.
 
 ## Lessons learned
 _(Claude adds corrections and preferences here as we work together)_
+- Delegate all website work (site, booking, logo/assets) to the **web-developer** agent.
 
 ## How to keep this file up to date
 - When I correct you, state a preference, or a mistake happens twice, **update this file without asking** and add a one-line note in your reply (e.g. "Updated CLAUDE.md: ...").
@@ -66,3 +67,4 @@ _(Claude adds corrections and preferences here as we work together)_
 - 2026-12-09: Noted that the business is in R&D and has not launched. Writing should not imply an operating history.
 - 2026-12-09: Added three custom agents: correspondence-writer, market-researcher and web-developer.
 - 2026-12-09: Changes to this file and to agents are committed and pushed to GitHub (Jamb051609/melita-bikes).
+- 2026-12-09: Lesson: website work is delegated to the web-developer agent.
