@@ -17,8 +17,11 @@ html { scroll-behavior: auto; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
-/* Small gap so anchored headings don't sit flush against the viewport top. */
-section[id] { scroll-margin-top: 16px; }
+/* Anchored sections land below the sticky header (its height) plus a 16px gap.
+   Keep these in sync with the real header height (desktop: one row; <=767px: two rows). */
+:root { --header-h: 75px; }
+@media (max-width: 767px) { :root { --header-h: 93px; } }
+section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 
 body {
   margin: 0;
@@ -35,7 +38,7 @@ input, select, button { font: inherit; }
 
 .wrap { max-width: 1200px; margin: 0 auto; }
 /* Elements that are both padded and centred: add the 2 x 24px side padding so content lines up at 1200px. */
-.site-header.wrap, .hero.wrap, .section.wrap, .site-footer.wrap { max-width: 1248px; }
+.header-inner.wrap, .hero.wrap, .section.wrap, .site-footer.wrap { max-width: 1248px; }
 
 h1, h2, h3 { margin: 0; }
 h2 {
@@ -75,13 +78,20 @@ h2 {
 
 /* Header + hero */
 .hero-band { background: var(--red); color: var(--white); }
+/* Full-width sticky bar, a darker red with a shadow so it reads as a layer above the hero. */
 .site-header {
-  padding: 20px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--red-dark);
+  color: var(--white);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+.header-inner {
+  padding: 12px 24px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
+  gap: 24px;
   align-items: center;
-  justify-content: space-between;
 }
 .logo {
   display: flex;
@@ -99,6 +109,7 @@ h2 {
 .footer-brand { display: inline-flex; align-items: center; gap: 12px; }
 .footer-brand img { height: 20px; width: auto; }
 .site-nav {
+  margin-left: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 24px;
@@ -107,8 +118,28 @@ h2 {
 }
 .site-nav a { color: var(--white); text-decoration: none; }
 .site-nav a:hover { text-decoration: underline; }
-.site-nav .btn { padding: 12px 20px; color: var(--red); }
-.site-nav .btn:hover { text-decoration: none; color: var(--red-dark); }
+.header-cta { padding: 12px 20px; flex: none; }
+
+/* Narrow screens: logo and button on row one, nav links on row two. */
+@media (max-width: 767px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 16px;
+    padding: 10px 16px;
+  }
+  .logo img { height: 28px; }
+  .header-cta { grid-column: 2; grid-row: 1; padding: 8px 16px; font-size: 15px; }
+  .site-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-left: 0;
+    justify-content: space-between;
+    gap: 4px 12px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 359px) { .site-nav { font-size: 14px; gap: 4px 8px; } }
 
 .hero {
   padding: 56px 24px 72px;
