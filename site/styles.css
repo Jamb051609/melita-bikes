@@ -12,6 +12,14 @@
 
 * { box-sizing: border-box; }
 
+/* Smooth scrolling for in-page links, unless the user prefers reduced motion. */
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+/* Small gap so anchored headings don't sit flush against the viewport top. */
+section[id] { scroll-margin-top: 16px; }
+
 body {
   margin: 0;
   font-family: Inter, system-ui, sans-serif;
