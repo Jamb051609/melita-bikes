@@ -23,7 +23,7 @@
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a href="#signup" class="btn btn-light header-cta">Get started</a>
+    <a href="#signup" class="btn btn-light header-cta" data-offer="launch">Get started</a>
   </div>
 </header>
 
@@ -35,7 +35,7 @@
       <h1>Deliver more.<br>Pay less.</h1>
       <p class="hero-sub">E-bikes for Uber Eats, DoorDash and Menulog riders in Sydney.</p>
       <div class="hero-actions">
-        <a href="#signup" class="btn btn-light">Claim launch offer</a>
+        <a href="#signup" class="btn btn-light" data-offer="launch">Claim launch offer</a>
         <a href="#pricing" class="btn btn-outline">See pricing</a>
       </div>
     </div>
@@ -64,14 +64,14 @@
           <li>$0 deposit</li>
           <li>No lock-in contract</li>
         </ul>
-        <a href="#signup" class="btn btn-red">Claim launch offer</a>
+        <a href="#signup" class="btn btn-red" data-offer="launch">Claim launch offer</a>
       </div>
       <div class="offer offer-referral">
         <p class="eyebrow">Referral offer</p>
         <p class="offer-price"><strong>1 week</strong> free</p>
         <p class="offer-then">Refer a friend to Melita Bikes and claim a free week of hire.</p>
         <p class="offer-limit">[REFERRAL TERMS, e.g. when the free week applies]</p>
-        <a href="#signup" class="btn btn-light">Refer a friend</a>
+        <a href="#signup" class="btn btn-light" data-offer="referral">Refer a friend</a>
       </div>
     </div>
   </section>
@@ -147,6 +147,12 @@
         <p class="visually-hidden" aria-hidden="true">
           <label>Leave this field empty<input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
         </p>
+        <label class="field-full">Offer
+          <select name="offer" id="offer" required>
+            <option value="Launch offer" selected>Launch offer ($29 first week)</option>
+            <option value="Referral offer">Referral offer (1 week free)</option>
+          </select>
+        </label>
         <label>Name<input type="text" name="name" autocomplete="name" required></label>
         <label>Mobile<input type="tel" name="mobile" autocomplete="tel" required></label>
         <label>Email<input type="email" name="email" autocomplete="email" required></label>
@@ -160,7 +166,7 @@
         </label>
         <label>Suburb<input type="text" name="suburb" autocomplete="address-level2" required></label>
         <label>Preferred start date<input type="date" name="start-date" required></label>
-        <label>Referred by (optional)<input type="text" name="referred-by" autocomplete="off" placeholder="Name of the rider who referred you"></label>
+        <label><span id="referred-label">Referred by (optional)</span><input type="text" name="referred-by" id="referred-by" autocomplete="off" placeholder="Name of the rider who referred you"></label>
         <button type="submit" class="btn btn-red">Claim launch offer</button>
         <p class="form-note" id="form-note" role="status">We will only use your details to contact you about your hire.</p>
       </form>
@@ -210,17 +216,80 @@
     });
   })();
 
-  // Sign-up: AJAX submit to Netlify Forms. Without JS the form still posts natively.
+  // Sign-up: offer selection, referral field rules and AJAX submit to Netlify Forms.
+  // Without JS the form still posts natively (the offer select defaults to Launch).
   (function () {
     var form = document.getElementById('signup-form');
     var note = document.getElementById('form-note');
     var button = form.querySelector('button[type="submit"]');
-    var buttonText = button.textContent;
+    var offer = document.getElementById('offer');
+    var referred = document.getElementById('referred-by');
+    var referredLabel = document.getElementById('referred-label');
+    var OFFERS = { launch: 'Launch offer', referral: 'Referral offer' };
+
+    function isReferral() { return offer.value === OFFERS.referral; }
+    function buttonLabel() { return isReferral() ? 'Claim referral offer' : 'Claim launch offer'; }
+
+    // Keep the referral field, its label and the submit text in step with the offer.
+    function syncOffer() {
+      referred.required = isReferral();
+      referredLabel.textContent = isReferral() ? 'Referred by' : 'Referred by (optional)';
+      if (!button.disabled) button.textContent = buttonLabel();
+    }
+
+    function setOffer(key) {
+      if (OFFERS[key]) { offer.value = OFFERS[key]; syncOffer(); }
+    }
+
+    offer.addEventListener('change', syncOffer);
+
+    // Shareable links: ?offer=referral#signup (also accepts #signup?offer=referral).
+    var params = new URLSearchParams(location.search);
+    var fromUrl = params.get('offer');
+    if (!fromUrl) {
+      var hashQuery = location.hash.split('?')[1];
+      if (hashQuery) fromUrl = new URLSearchParams(hashQuery).get('offer');
+    }
+    if (fromUrl) setOffer(fromUrl.toLowerCase());
+    syncOffer();
+
+    // Buttons: set the offer, let the native anchor jump/smooth scroll run, then
+    // focus the first empty field without re-scrolling and pulse the form.
+    function afterScroll(fn) {
+      var done = false;
+      function run() {
+        if (done) return;
+        done = true;
+        window.removeEventListener('scrollend', run);
+        fn();
+      }
+      window.addEventListener('scrollend', run);
+      setTimeout(run, 1000); // fallback: no scroll needed, or no scrollend support
+    }
+
+    function highlightForm() {
+      var fields = form.querySelectorAll('input:not([type="hidden"]):not([name="bot-field"]), select');
+      for (var i = 0; i < fields.length; i++) {
+        if (!fields[i].value) { fields[i].focus({ preventScroll: true }); break; }
+      }
+      form.classList.remove('is-highlighted');
+      void form.offsetWidth; // restart the animation on repeat clicks
+      form.classList.add('is-highlighted');
+    }
+    form.addEventListener('animationend', function () { form.classList.remove('is-highlighted'); });
+
+    document.querySelectorAll('[data-offer]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        setOffer(link.getAttribute('data-offer'));
+        afterScroll(highlightForm);
+      });
+    });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
 
+      var offerName = isReferral() ? 'referral' : 'launch';
       button.disabled = true;
       button.textContent = 'Sending…';
 
@@ -235,11 +304,11 @@
           Array.prototype.forEach.call(form.children, function (el) {
             if (el !== note) el.style.display = 'none';
           });
-          note.textContent = 'Thank you. Your details have been received and we will contact you shortly to arrange your start.';
+          note.textContent = 'Thank you. Your request for the ' + offerName + ' offer has been received and we will contact you shortly to arrange your start.';
         })
         .catch(function () {
           button.disabled = false;
-          button.textContent = buttonText;
+          button.textContent = buttonLabel();
           note.textContent = 'Sorry, your details could not be sent. Please try again or contact us at [EMAIL].';
         });
     });
