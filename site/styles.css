@@ -1,6 +1,7 @@
 :root {
   --red: #D7262F;
   --red-dark: #A81B23;
+  --red-darker: #8C161D;
   --ink: #1E2530;
   --black: #111111;
   --muted: #4B5563;
@@ -34,8 +35,23 @@ body {
 }
 
 a { color: var(--ink); }
-a:hover { color: var(--red-dark); }
+/* :not(.btn) keeps this generic rule from overriding button text colours
+   (it used to turn the white text on .btn-red dark red, matching its hover background). */
+a:not(.btn):hover { color: var(--red-dark); }
 input, select, button { font: inherit; }
+
+/* Smooth hover/focus changes on every link and button. */
+a, button, .btn {
+  transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease,
+    text-decoration-color 200ms ease, box-shadow 200ms ease;
+}
+/* Animated underline, one approach site-wide: the underline is always there and
+   only its colour fades (transparent or faint -> visible) on hover/focus. */
+.site-nav a, .site-footer a {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
 
 .wrap { max-width: 1200px; margin: 0 auto; }
 /* Elements that are both padded and centred: add the 2 x 24px side padding so content lines up at 1200px. */
@@ -71,11 +87,16 @@ h2 {
   cursor: pointer;
 }
 .btn-light { background: var(--white); color: var(--red); }
-.btn-light:hover { color: var(--red-dark); }
+.btn-light:hover, .btn-light:focus-visible { background: var(--bg); color: var(--red-dark); }
+.btn-light:active { background: var(--line); color: var(--red-dark); }
 .btn-outline { color: var(--white); border-color: var(--white); }
-.btn-outline:hover { color: var(--white); background: rgba(255, 255, 255, 0.12); }
-.btn-red { background: var(--red); color: var(--white); border: 0; }
-.btn-red:hover { background: var(--red-dark); }
+.btn-outline:hover, .btn-outline:focus-visible { color: var(--white); background: rgba(255, 255, 255, 0.12); }
+.btn-outline:active { color: var(--white); background: rgba(255, 255, 255, 0.2); }
+/* Text stays white in every state; only the background darkens. */
+.btn-red, .btn-red:hover, .btn-red:focus, .btn-red:active { color: var(--white); }
+.btn-red { background: var(--red); border: 0; }
+.btn-red:hover, .btn-red:focus-visible { background: var(--red-dark); }
+.btn-red:active { background: var(--red-darker); }
 
 /* Header + hero */
 .hero-band { background: var(--red); color: var(--white); }
@@ -117,12 +138,10 @@ h2 {
   align-items: center;
   font-weight: 500;
 }
-.site-nav a { color: var(--white); text-decoration: none; }
+.site-nav a { color: var(--white); text-decoration-color: transparent; }
 .site-nav a:hover,
-.site-nav a:focus-visible { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
+.site-nav a:focus-visible { color: var(--white); text-decoration-color: var(--white); }
 .header-cta { padding: 12px 20px; flex: none; }
-/* White pill on the black bar: hover tints the background so the change is visible. */
-.header-cta:hover { background: var(--bg); color: var(--red-dark); }
 
 /* Narrow screens: logo and button on row one, nav links on row two. */
 @media (max-width: 767px) {
@@ -289,8 +308,34 @@ h2 {
 .faq h2 { margin-bottom: 32px; }
 .faq-list { display: flex; flex-direction: column; gap: 12px; }
 .faq details { background: var(--white); border-radius: 16px; padding: 20px 24px; }
-.faq summary { font-weight: 600; font-size: 18px; cursor: pointer; }
-.faq details p { margin: 12px 0 0; color: var(--muted); }
+.faq summary {
+  font-weight: 600;
+  font-size: 18px;
+  cursor: pointer;
+  list-style: none; /* hide the default triangle */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-radius: 6px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+/* Custom chevron: points down when closed, up when open. */
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin: -4px 4px 0 0;
+  border-right: 2.5px solid var(--red);
+  border-bottom: 2.5px solid var(--red);
+  transform: rotate(45deg);
+  transition: transform 280ms ease;
+}
+.faq details[open]:not(.is-closing) summary::after { transform: translateY(5px) rotate(-135deg); }
+/* Wrapper whose height the script animates; padding (not margin) so it collapses fully. */
+.faq-body { overflow: hidden; }
+.faq-body p { margin: 0; padding-top: 12px; color: var(--muted); }
 
 /* Sign-up */
 .signup { display: flex; flex-wrap: wrap; gap: 48px; }
@@ -336,5 +381,13 @@ h2 {
   color: var(--muted);
 }
 .disclaimer { flex-basis: 100%; margin: 0; font-size: 13px; }
+.site-footer a { color: var(--ink); text-decoration-color: var(--field); }
+.site-footer a:hover,
+.site-footer a:focus-visible { color: var(--red-dark); text-decoration-color: var(--red-dark); }
 
 :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Reduced motion: no transitions (the FAQ script also skips its animation). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

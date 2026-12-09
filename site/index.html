@@ -115,13 +115,13 @@
   <section id="faq" class="section wrap faq">
     <h2>Frequently asked questions</h2>
     <div class="faq-list">
-      <details><summary>Is there a deposit?</summary><p>No. There is a $0 deposit.</p></details>
-      <details><summary>Is there a contract?</summary><p>There is no lock-in contract. You pay weekly, and the notice period to end your hire is [NOTICE PERIOD].</p></details>
-      <details><summary>What if my bike needs repairs?</summary><p>Servicing and repairs are included. If your bike needs fixing, you receive a spare bike while yours is being repaired.</p></details>
-      <details><summary>Are the bikes legal in NSW?</summary><p>Yes. All bikes are legal 500W e-bikes, built for NSW rules.</p></details>
-      <details><summary>How far does a charge last?</summary><p>Up to [RANGE] km per charge.</p></details>
-      <details><summary>What do I need to sign up?</summary><p>[RIDER REQUIREMENTS]</p></details>
-      <details><summary>Is insurance included?</summary><p>[INSURANCE DETAILS]</p></details>
+      <details><summary>Is there a deposit?</summary><div class="faq-body"><p>No. There is a $0 deposit.</p></div></details>
+      <details><summary>Is there a contract?</summary><div class="faq-body"><p>There is no lock-in contract. You pay weekly, and the notice period to end your hire is [NOTICE PERIOD].</p></div></details>
+      <details><summary>What if my bike needs repairs?</summary><div class="faq-body"><p>Servicing and repairs are included. If your bike needs fixing, you receive a spare bike while yours is being repaired.</p></div></details>
+      <details><summary>Are the bikes legal in NSW?</summary><div class="faq-body"><p>Yes. All bikes are legal 500W e-bikes, built for NSW rules.</p></div></details>
+      <details><summary>How far does a charge last?</summary><div class="faq-body"><p>Up to [RANGE] km per charge.</p></div></details>
+      <details><summary>What do I need to sign up?</summary><div class="faq-body"><p>[RIDER REQUIREMENTS]</p></div></details>
+      <details><summary>Is insurance included?</summary><div class="faq-body"><p>[INSURANCE DETAILS]</p></div></details>
     </div>
   </section>
 
@@ -164,6 +164,41 @@
 </footer>
 
 <script>
+  // FAQ: animate the answer's height on open and close (native <details> stays in charge of state).
+  (function () {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var DURATION = 280;
+    document.querySelectorAll('.faq details').forEach(function (details) {
+      var summary = details.querySelector('summary');
+      var body = details.querySelector('.faq-body');
+      var anim = null;
+
+      function animate(from, to, closing) {
+        if (anim) anim.cancel();
+        details.classList.toggle('is-closing', closing);
+        anim = body.animate({ height: [from + 'px', to + 'px'] }, { duration: DURATION, easing: 'ease' });
+        anim.onfinish = function () {
+          anim = null;
+          if (closing) details.open = false;
+          details.classList.remove('is-closing');
+        };
+      }
+
+      // Fires for mouse clicks and for Enter/Space on the focused summary.
+      summary.addEventListener('click', function (e) {
+        if (reduceMotion.matches) return; // let the browser toggle instantly
+        e.preventDefault();
+        var current = body.getBoundingClientRect().height; // works mid-animation too
+        if (details.open && !details.classList.contains('is-closing')) {
+          animate(current, 0, true);
+        } else {
+          details.open = true;
+          animate(anim ? current : 0, body.scrollHeight, false);
+        }
+      });
+    });
+  })();
+
   // Placeholder until a form service is connected.
   document.getElementById('signup-form').addEventListener('submit', function (e) {
     e.preventDefault();
