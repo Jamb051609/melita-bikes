@@ -44,6 +44,14 @@ what works. Each change gets a dated line in the Changelog at the bottom.
 - Casual tone in business correspondence unless I ask for it.
 - Made-up business details.
 
+## Custom agents (`.claude/agents/`)
+Use these for matching tasks:
+- **correspondence-writer**: formal emails, partner outreach, marketing copy.
+- **market-researcher**: competitors, pricing, demand, regulations, suppliers (with sources).
+- **web-developer**: website, booking system, automations (JS/TS or no-code).
+
+Update an agent's file when a lesson applies to it specifically.
+
 ## Lessons learned
 _(Claude adds corrections and preferences here as we work together)_
 
@@ -51,7 +59,10 @@ _(Claude adds corrections and preferences here as we work together)_
 - When I correct you, state a preference, or a mistake happens twice, **update this file without asking** and add a one-line note in your reply (e.g. "Updated CLAUDE.md: ...").
 - Keep entries short and specific. Remove ones that become outdated.
 - Add a dated line to the Changelog for every change.
+- After any change, **commit and push** to `main` so it isn't lost when the session ends.
 
 ## Changelog
 - 2026-12-09: First version, based on the initial interview.
 - 2026-12-09: Noted that the business is in R&D and has not launched. Writing should not imply an operating history.
+- 2026-12-09: Added three custom agents: correspondence-writer, market-researcher and web-developer.
+- 2026-12-09: Changes to this file and to agents are committed and pushed to GitHub (Jamb051609/melita-bikes).
