@@ -394,6 +394,17 @@ h2 {
 .signup-form input:focus,
 .signup-form select:focus { outline: 2px solid var(--red); outline-offset: 1px; }
 .signup-form .btn { grid-column: 1 / -1; font-size: 17px; padding: 16px; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
 .form-note { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--muted); }
 
 /* Footer */

@@ -142,8 +142,11 @@
         <p><strong>Email:</strong> [EMAIL]</p>
         <p><strong>Hours:</strong> [HOURS]</p>
       </div>
-      <!-- Not connected yet. Point action at a form service (e.g. Formspree or Netlify Forms) before launch. -->
-      <form class="signup-form" id="signup-form">
+      <form class="signup-form" id="signup-form" name="signup" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="signup">
+        <p class="visually-hidden" aria-hidden="true">
+          <label>Leave this field empty<input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
+        </p>
         <label>Name<input type="text" name="name" autocomplete="name" required></label>
         <label>Mobile<input type="tel" name="mobile" autocomplete="tel" required></label>
         <label>Email<input type="email" name="email" autocomplete="email" required></label>
@@ -159,7 +162,7 @@
         <label>Preferred start date<input type="date" name="start-date" required></label>
         <label>Referred by (optional)<input type="text" name="referred-by" autocomplete="off" placeholder="Name of the rider who referred you"></label>
         <button type="submit" class="btn btn-red">Claim launch offer</button>
-        <p class="form-note" id="form-note" role="status">Sign-ups will open closer to launch.</p>
+        <p class="form-note" id="form-note" role="status">We will only use your details to contact you about your hire.</p>
       </form>
     </div>
   </section>
@@ -207,12 +210,40 @@
     });
   })();
 
-  // Placeholder until a form service is connected.
-  document.getElementById('signup-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    document.getElementById('form-note').textContent =
-      'Thank you for your interest. Sign-ups are not open yet. Please contact us at [EMAIL].';
-  });
+  // Sign-up: AJAX submit to Netlify Forms. Without JS the form still posts natively.
+  (function () {
+    var form = document.getElementById('signup-form');
+    var note = document.getElementById('form-note');
+    var button = form.querySelector('button[type="submit"]');
+    var buttonText = button.textContent;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
+      button.disabled = true;
+      button.textContent = 'Sending…';
+
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          // Hide every field and the button, leaving only the status note.
+          Array.prototype.forEach.call(form.children, function (el) {
+            if (el !== note) el.style.display = 'none';
+          });
+          note.textContent = 'Thank you. Your details have been received and we will contact you shortly to arrange your start.';
+        })
+        .catch(function () {
+          button.disabled = false;
+          button.textContent = buttonText;
+          note.textContent = 'Sorry, your details could not be sent. Please try again or contact us at [EMAIL].';
+        });
+    });
+  })();
 </script>
 </body>
 </html>
