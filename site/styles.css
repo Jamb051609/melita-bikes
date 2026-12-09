@@ -1,8 +1,9 @@
 :root {
   --red: #D7262F;
   --red-dark: #A81B23;
-  --red-line: #F08C91;
+  --red-darker: #8C161D;
   --ink: #1E2530;
+  --charcoal: #2B2F36;
   --muted: #4B5563;
   --line: #E5E7EB;
   --field: #9CA3AF;
@@ -12,6 +13,17 @@
 }
 
 * { box-sizing: border-box; }
+
+/* Smooth scrolling for in-page links, unless the user prefers reduced motion. */
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+/* Anchored sections land below the sticky header (its height) plus a 16px gap.
+   Keep these in sync with the real header height (desktop: one row; <=767px: two rows). */
+:root { --header-h: 75px; }
+@media (max-width: 767px) { :root { --header-h: 93px; } }
+section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 
 body {
   margin: 0;
@@ -23,12 +35,27 @@ body {
 }
 
 a { color: var(--ink); }
-a:hover { color: var(--red-dark); }
+/* :not(.btn) keeps this generic rule from overriding button text colours
+   (it used to turn the white text on .btn-red dark red, matching its hover background). */
+a:not(.btn):hover { color: var(--red-dark); }
 input, select, button { font: inherit; }
+
+/* Smooth hover/focus changes on every link and button. */
+a, button, .btn {
+  transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease,
+    text-decoration-color 200ms ease, box-shadow 200ms ease;
+}
+/* Animated underline, one approach site-wide: the underline is always there and
+   only its colour fades (transparent or faint -> visible) on hover/focus. */
+.site-nav a, .site-footer a {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
 
 .wrap { max-width: 1200px; margin: 0 auto; }
 /* Elements that are both padded and centred: add the 2 x 24px side padding so content lines up at 1200px. */
-.site-header.wrap, .hero.wrap, .section.wrap, .site-footer.wrap { max-width: 1248px; }
+.header-inner.wrap, .hero.wrap, .section.wrap, .site-footer.wrap { max-width: 1248px; }
 
 h1, h2, h3 { margin: 0; }
 h2 {
@@ -60,21 +87,33 @@ h2 {
   cursor: pointer;
 }
 .btn-light { background: var(--white); color: var(--red); }
-.btn-light:hover { color: var(--red-dark); }
+.btn-light:hover, .btn-light:focus-visible { background: var(--bg); color: var(--red-dark); }
+.btn-light:active { background: var(--line); color: var(--red-dark); }
 .btn-outline { color: var(--white); border-color: var(--white); }
-.btn-outline:hover { color: var(--white); background: rgba(255, 255, 255, 0.12); }
-.btn-red { background: var(--red); color: var(--white); border: 0; }
-.btn-red:hover { background: var(--red-dark); }
+.btn-outline:hover, .btn-outline:focus-visible { color: var(--white); background: rgba(255, 255, 255, 0.12); }
+.btn-outline:active { color: var(--white); background: rgba(255, 255, 255, 0.2); }
+/* Text stays white in every state; only the background darkens. */
+.btn-red, .btn-red:hover, .btn-red:focus, .btn-red:active { color: var(--white); }
+.btn-red { background: var(--red); border: 0; }
+.btn-red:hover, .btn-red:focus-visible { background: var(--red-dark); }
+.btn-red:active { background: var(--red-darker); }
 
 /* Header + hero */
 .hero-band { background: var(--red); color: var(--white); }
+/* Full-width sticky bar, charcoal with a soft shadow so it reads as a layer above the red hero. */
 .site-header {
-  padding: 20px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--charcoal);
+  color: var(--white);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+.header-inner {
+  padding: 12px 24px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
+  gap: 24px;
   align-items: center;
-  justify-content: space-between;
 }
 .logo {
   display: flex;
@@ -88,17 +127,42 @@ h2 {
   letter-spacing: -0.02em;
 }
 .logo:hover { color: var(--white); }
+.logo img { display: block; height: 32px; width: auto; }
+.footer-brand { display: inline-flex; align-items: center; gap: 12px; }
+.footer-brand img { height: 20px; width: auto; }
 .site-nav {
+  margin-left: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 24px;
   align-items: center;
   font-weight: 500;
 }
-.site-nav a { color: var(--white); text-decoration: none; }
-.site-nav a:hover { text-decoration: underline; }
-.site-nav .btn { padding: 12px 20px; color: var(--red); }
-.site-nav .btn:hover { text-decoration: none; color: var(--red-dark); }
+.site-nav a { color: var(--white); text-decoration-color: transparent; }
+.site-nav a:hover,
+.site-nav a:focus-visible { color: var(--white); text-decoration-color: var(--white); }
+.header-cta { padding: 12px 20px; flex: none; }
+
+/* Narrow screens: logo and button on row one, nav links on row two. */
+@media (max-width: 767px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 16px;
+    padding: 10px 16px;
+  }
+  .logo img { height: 28px; }
+  .header-cta { grid-column: 2; grid-row: 1; padding: 8px 16px; font-size: 15px; }
+  .site-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-left: 0;
+    justify-content: space-between;
+    gap: 4px 12px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 359px) { .site-nav { font-size: 14px; gap: 4px 8px; } }
 
 .hero {
   padding: 56px 24px 72px;
@@ -151,7 +215,6 @@ h2 {
 /* Sections */
 .section { padding: 80px 24px; }
 .section-white { background: var(--white); }
-.section-red { background: var(--red); color: var(--white); }
 
 .grid {
   display: grid;
@@ -160,6 +223,7 @@ h2 {
 }
 
 .card {
+  background: var(--white);
   border: 1.5px solid var(--line);
   border-radius: 22px;
   padding: 28px;
@@ -167,10 +231,80 @@ h2 {
   flex-direction: column;
   gap: 10px;
 }
-.card p { margin: 0; color: var(--muted); }
-.price { margin-top: 8px; font-size: 15px; }
-.price strong { font-size: 28px; }
-.price-more { font-size: 15px; color: var(--muted); }
+
+/* Launch offer */
+.offer {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  border: 1.5px solid var(--line);
+  border-radius: 28px;
+  padding: 48px 24px;
+}
+.offer .eyebrow { color: var(--red); }
+.offer-price { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 4vw, 36px); line-height: 1; margin: 0; }
+.offer-price strong { display: block; font-weight: 800; font-size: clamp(72px, 14vw, 120px); color: var(--red); letter-spacing: -0.04em; }
+.offer-then { margin: 12px 0 0; font-size: 20px; font-weight: 600; }
+.offer-limit { margin: 4px 0 0; color: var(--muted); }
+
+/* Launch + referral cards: side by side and equal height on desktop, stacked below 768px. */
+.offers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.offers .offer {
+  max-width: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* The line above the button keeps a 28px gap; margin-top: auto pins the button
+   to the card bottom so both buttons line up when the cards stretch. */
+.offers .offer > :nth-last-child(2) { margin-bottom: 28px; }
+.offers .offer .btn { margin-top: auto; align-self: center; }
+@media (max-width: 767px) {
+  .offers { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Referral card: same shape and type scale as the launch card, dark background. */
+.offer-referral { background: var(--charcoal); border-color: var(--charcoal); color: var(--white); }
+.offer-referral .eyebrow { color: var(--white); }
+.offer-referral .offer-price strong { color: var(--white); }
+.offer-referral .offer-limit { color: var(--field); }
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pills li {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Checkmark lists */
+.ticks { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.ticks li { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); }
+.ticks svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 .steps {
   display: grid;
@@ -193,30 +327,48 @@ h2 {
 }
 .steps h3 { margin: 12px 0 6px; font-size: 20px; }
 .steps p { margin: 0; color: var(--muted); }
-
-.section-red .lead { color: var(--white); }
-.route {
-  border: 1.5px solid var(--red-line);
-  border-radius: 22px;
-  padding: 28px;
-}
-.route h3 { margin: 0 0 8px; font-family: var(--display); font-size: 24px; }
-.route p { margin: 0; }
+.steps-note { margin: 32px 0 0; color: var(--muted); }
 
 /* FAQ */
 .section.wrap.faq { max-width: 908px; }
 .faq h2 { margin-bottom: 32px; }
 .faq-list { display: flex; flex-direction: column; gap: 12px; }
 .faq details { background: var(--white); border-radius: 16px; padding: 20px 24px; }
-.faq summary { font-weight: 600; font-size: 18px; cursor: pointer; }
-.faq details p { margin: 12px 0 0; color: var(--muted); }
+.faq summary {
+  font-weight: 600;
+  font-size: 18px;
+  cursor: pointer;
+  list-style: none; /* hide the default triangle */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-radius: 6px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+/* Custom chevron: points down when closed, up when open. */
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin: -4px 4px 0 0;
+  border-right: 2.5px solid var(--red);
+  border-bottom: 2.5px solid var(--red);
+  transform: rotate(45deg);
+  transition: transform 280ms ease;
+}
+.faq details[open]:not(.is-closing) summary::after { transform: translateY(5px) rotate(-135deg); }
+/* Wrapper whose height the script animates; padding (not margin) so it collapses fully. */
+.faq-body { overflow: hidden; }
+.faq-body p { margin: 0; padding-top: 12px; color: var(--muted); }
 
-/* Booking */
-.book { display: flex; flex-wrap: wrap; gap: 48px; }
-.book-info { flex: 1 1 340px; min-width: 0; }
-.book-info .lead { margin: 16px 0 24px; }
-.book-info p { margin: 0 0 6px; }
-.book-form {
+/* Sign-up */
+.signup { display: flex; flex-wrap: wrap; gap: 48px; }
+.signup-info { flex: 1 1 340px; min-width: 0; }
+.signup-info .lead { margin: 16px 0 24px; }
+.signup-info p { margin: 0 0 6px; }
+.signup-form {
   flex: 999 1 480px;
   min-width: 0;
   display: grid;
@@ -226,22 +378,33 @@ h2 {
   border-radius: 24px;
   padding: 32px;
 }
-.book-form label {
+.signup-form label {
   display: flex;
   flex-direction: column;
   gap: 6px;
   font-weight: 500;
 }
-.book-form input,
-.book-form select {
+.signup-form input,
+.signup-form select {
   padding: 12px 14px;
   border: 1.5px solid var(--field);
   border-radius: 12px;
   background: var(--white);
 }
-.book-form input:focus,
-.book-form select:focus { outline: 2px solid var(--red); outline-offset: 1px; }
-.book-form .btn { grid-column: 1 / -1; font-size: 17px; padding: 16px; }
+.signup-form input:focus,
+.signup-form select:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+.signup-form .btn { grid-column: 1 / -1; font-size: 17px; padding: 16px; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
 .form-note { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--muted); }
 
 /* Footer */
@@ -254,5 +417,14 @@ h2 {
   font-size: 14px;
   color: var(--muted);
 }
+.disclaimer { flex-basis: 100%; margin: 0; font-size: 13px; }
+.site-footer a { color: var(--ink); text-decoration-color: var(--field); }
+.site-footer a:hover,
+.site-footer a:focus-visible { color: var(--red-dark); text-decoration-color: var(--red-dark); }
 
 :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Reduced motion: no transitions (the FAQ script also skips its animation). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

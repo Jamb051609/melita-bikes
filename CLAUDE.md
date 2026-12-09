@@ -25,7 +25,7 @@ what works. Each change gets a dated line in the Changelog at the bottom.
 ## Writing for Melita Bikes
 - Default tone: **formal**, polished and professional, no slang. (If I ask for social or ad copy in a different voice, follow that request.)
 - Sign correspondence as **Melita Bikes** unless I give a person's name.
-- Keep e-bike rental context in mind: prospective customers, tourists, bookings, safety, maintenance, seasonality, local partners (hotels, tour operators).
+- **Target market: delivery riders** (food and parcel delivery), not tourists. Keep that context in mind: weekly/longer-term hire, range and battery, reliability, servicing, safety compliance, insurance, and delivery-platform partners.
 - Don't invent facts like prices, policies, locations or stats. Use clear placeholders such as [PRICE] or [DATE] instead.
 
 ## How much to do on your own
@@ -54,6 +54,7 @@ Update an agent's file when a lesson applies to it specifically.
 
 ## Lessons learned
 _(Claude adds corrections and preferences here as we work together)_
+- Delegate all website work (site, booking, logo/assets) to the **web-developer** agent.
 
 ## How to keep this file up to date
 - When I correct you, state a preference, or a mistake happens twice, **update this file without asking** and add a one-line note in your reply (e.g. "Updated CLAUDE.md: ...").
@@ -66,3 +67,5 @@ _(Claude adds corrections and preferences here as we work together)_
 - 2026-12-09: Noted that the business is in R&D and has not launched. Writing should not imply an operating history.
 - 2026-12-09: Added three custom agents: correspondence-writer, market-researcher and web-developer.
 - 2026-12-09: Changes to this file and to agents are committed and pushed to GitHub (Jamb051609/melita-bikes).
+- 2026-12-09: Lesson: website work is delegated to the web-developer agent.
+- 2026-12-09: Target market corrected to delivery riders, not tourists.
