@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Melita Bikes</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Root-absolute paths: Netlify serves this page at any unknown (possibly nested) URL. -->
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    /* Fill the viewport so the footer sits at the bottom on short pages. */
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+    main { flex: 1; }
+    /* Same look as the site's h2, applied to this page's h1. */
+    .not-found h1 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(36px, 5vw, 48px);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .not-found .lead { margin-bottom: 32px; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner wrap">
+    <a href="/" class="logo"><img src="/img/logo-red.png" alt="Melita Bikes" width="114" height="24"></a>
+  </div>
+</header>
+
+<main>
+  <section class="section section-white not-found">
+    <div class="wrap">
+      <p class="eyebrow">Error 404</p>
+      <h1>Page not found</h1>
+      <p class="lead">We regret that the page you requested could not be found; it may have been moved, or the address may be incorrect.</p>
+      <a href="/" class="btn btn-red">Return to the homepage</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer wrap">
+  <span class="footer-brand"><img src="/img/logo-red.png" alt="" width="77" height="16"> © 2026 Melita Bikes · Sydney, NSW</span>
+</footer>
+
+</body>
+</html>

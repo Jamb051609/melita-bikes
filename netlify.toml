@@ -1,0 +1,5 @@
+# Plain static HTML/CSS site: no framework, package manager or build step.
+# Netlify publishes the files in site/ as-is.
+[build]
+  publish = "site"
+  command = ""
