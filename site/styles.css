@@ -88,6 +88,9 @@ h2 {
   letter-spacing: -0.02em;
 }
 .logo:hover { color: var(--white); }
+.logo img { display: block; height: 32px; width: auto; }
+.footer-brand { display: inline-flex; align-items: center; gap: 12px; }
+.footer-brand img { height: 20px; width: auto; }
 .site-nav {
   display: flex;
   flex-wrap: wrap;
