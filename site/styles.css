@@ -2,6 +2,7 @@
   --red: #D7262F;
   --red-dark: #A81B23;
   --ink: #1E2530;
+  --black: #111111;
   --muted: #4B5563;
   --line: #E5E7EB;
   --field: #9CA3AF;
@@ -77,13 +78,13 @@ h2 {
 .btn-red:hover { background: var(--red-dark); }
 
 /* Header + hero */
-.hero-band { background: var(--red-dark); color: var(--white); }
-/* Full-width sticky bar, the brighter red with a shadow so it reads as a layer above the darker hero. */
+.hero-band { background: var(--red); color: var(--white); }
+/* Full-width sticky bar, near-black with a shadow so it reads as a layer above the red hero. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--red);
+  background: var(--black);
   color: var(--white);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
 }
@@ -117,8 +118,11 @@ h2 {
   font-weight: 500;
 }
 .site-nav a { color: var(--white); text-decoration: none; }
-.site-nav a:hover { text-decoration: underline; }
+.site-nav a:hover,
+.site-nav a:focus-visible { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
 .header-cta { padding: 12px 20px; flex: none; }
+/* White pill on the black bar: hover tints the background so the change is visible. */
+.header-cta:hover { background: var(--bg); color: var(--red-dark); }
 
 /* Narrow screens: logo and button on row one, nav links on row two. */
 @media (max-width: 767px) {
