@@ -1,7 +1,6 @@
 :root {
   --red: #D7262F;
   --red-dark: #A81B23;
-  --red-line: #F08C91;
   --ink: #1E2530;
   --muted: #4B5563;
   --line: #E5E7EB;
@@ -154,7 +153,6 @@ h2 {
 /* Sections */
 .section { padding: 80px 24px; }
 .section-white { background: var(--white); }
-.section-red { background: var(--red); color: var(--white); }
 
 .grid {
   display: grid;
@@ -163,6 +161,7 @@ h2 {
 }
 
 .card {
+  background: var(--white);
   border: 1.5px solid var(--line);
   border-radius: 22px;
   padding: 28px;
@@ -170,10 +169,54 @@ h2 {
   flex-direction: column;
   gap: 10px;
 }
-.card p { margin: 0; color: var(--muted); }
-.price { margin-top: 8px; font-size: 15px; }
-.price strong { font-size: 28px; }
-.price-more { font-size: 15px; color: var(--muted); }
+
+/* Launch offer */
+.offer {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  border: 1.5px solid var(--line);
+  border-radius: 28px;
+  padding: 48px 24px;
+}
+.offer .eyebrow { color: var(--red); }
+.offer-price { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 4vw, 36px); line-height: 1; margin: 0; }
+.offer-price strong { display: block; font-weight: 800; font-size: clamp(72px, 14vw, 120px); color: var(--red); letter-spacing: -0.04em; }
+.offer-then { margin: 12px 0 0; font-size: 20px; font-weight: 600; }
+.offer-limit { margin: 4px 0 0; color: var(--muted); }
+.offer .btn { margin-top: 28px; }
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pills li {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Checkmark lists */
+.ticks { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.ticks li { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); }
+.ticks svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 .steps {
   display: grid;
@@ -196,15 +239,7 @@ h2 {
 }
 .steps h3 { margin: 12px 0 6px; font-size: 20px; }
 .steps p { margin: 0; color: var(--muted); }
-
-.section-red .lead { color: var(--white); }
-.route {
-  border: 1.5px solid var(--red-line);
-  border-radius: 22px;
-  padding: 28px;
-}
-.route h3 { margin: 0 0 8px; font-family: var(--display); font-size: 24px; }
-.route p { margin: 0; }
+.steps-note { margin: 32px 0 0; color: var(--muted); }
 
 /* FAQ */
 .section.wrap.faq { max-width: 908px; }
@@ -214,12 +249,12 @@ h2 {
 .faq summary { font-weight: 600; font-size: 18px; cursor: pointer; }
 .faq details p { margin: 12px 0 0; color: var(--muted); }
 
-/* Booking */
-.book { display: flex; flex-wrap: wrap; gap: 48px; }
-.book-info { flex: 1 1 340px; min-width: 0; }
-.book-info .lead { margin: 16px 0 24px; }
-.book-info p { margin: 0 0 6px; }
-.book-form {
+/* Sign-up */
+.signup { display: flex; flex-wrap: wrap; gap: 48px; }
+.signup-info { flex: 1 1 340px; min-width: 0; }
+.signup-info .lead { margin: 16px 0 24px; }
+.signup-info p { margin: 0 0 6px; }
+.signup-form {
   flex: 999 1 480px;
   min-width: 0;
   display: grid;
@@ -229,22 +264,22 @@ h2 {
   border-radius: 24px;
   padding: 32px;
 }
-.book-form label {
+.signup-form label {
   display: flex;
   flex-direction: column;
   gap: 6px;
   font-weight: 500;
 }
-.book-form input,
-.book-form select {
+.signup-form input,
+.signup-form select {
   padding: 12px 14px;
   border: 1.5px solid var(--field);
   border-radius: 12px;
   background: var(--white);
 }
-.book-form input:focus,
-.book-form select:focus { outline: 2px solid var(--red); outline-offset: 1px; }
-.book-form .btn { grid-column: 1 / -1; font-size: 17px; padding: 16px; }
+.signup-form input:focus,
+.signup-form select:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+.signup-form .btn { grid-column: 1 / -1; font-size: 17px; padding: 16px; }
 .form-note { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--muted); }
 
 /* Footer */
@@ -257,5 +292,6 @@ h2 {
   font-size: 14px;
   color: var(--muted);
 }
+.disclaimer { flex-basis: 100%; margin: 0; font-size: 13px; }
 
 :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
