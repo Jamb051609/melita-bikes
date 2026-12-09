@@ -201,7 +201,13 @@ h2 {
   flex-direction: column;
   gap: 20px;
 }
-.hero-card svg { width: 100%; height: auto; }
+.hero-bike {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+  object-fit: contain;
+}
 .facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
