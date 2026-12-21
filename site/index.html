@@ -7,7 +7,7 @@
   <meta name="description" content="Legal 500W e-bikes for Uber Eats, DoorDash and Menulog riders in Sydney. $49 a week, $0 deposit, no lock-in contract. Servicing, repairs and a spare bike included.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
@@ -70,7 +70,7 @@
         <p class="eyebrow">Referral offer</p>
         <p class="offer-price"><strong>1 week</strong> free</p>
         <p class="offer-then">Refer a friend to Melita Bikes and claim a free week of hire.</p>
-        <p class="offer-limit">[REFERRAL TERMS, e.g. when the free week applies]</p>
+        <p class="offer-limit">Your free week applies once the rider you refer completes a minimum of 2 weeks of paid hire.</p>
         <a href="#signup" class="btn btn-light" data-offer="referral">Refer a friend</a>
       </div>
     </div>
@@ -112,7 +112,7 @@
       <h2>How it works</h2>
       <ol class="steps">
         <li><h3>Register your interest</h3><p>Complete the short form below and we will contact you to arrange your start.</p></li>
-        <li><h3>Collect your bike</h3><p>Pick up your e-bike at [PICK-UP LOCATION] after a quick setup.</p></li>
+        <li><h3>Collect your bike</h3><p>Pick up your e-bike in Lane Cove after a quick setup.</p></li>
         <li><h3>Ride and pay weekly</h3><p>Start delivering straight away and pay week to week, with no lock-in contract.</p></li>
       </ol>
       <p class="steps-note">Please bring valid government-issued photo ID, proof of address and a debit or credit card when you collect your bike.</p>
@@ -137,10 +137,9 @@
       <div class="signup-info">
         <h2>Claim your launch offer</h2>
         <p class="lead">$29 for your first week, then $49 a week. Only for the first 5 riders.</p>
-        <p><strong>Pick-up:</strong> [ADDRESS], Sydney NSW</p>
-        <p><strong>Phone:</strong> [PHONE]</p>
-        <p><strong>Email:</strong> [EMAIL]</p>
-        <p><strong>Hours:</strong> [HOURS]</p>
+        <p><strong>Pick-up:</strong> Lane Cove, Sydney NSW</p>
+        <p><strong>Phone:</strong> <a href="tel:+61434369533">+61 434 369 533</a></p>
+        <p><strong>Email:</strong> <a href="mailto:contact@melitabikes.com">contact@melitabikes.com</a></p>
       </div>
       <form class="signup-form" id="signup-form" name="signup" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="signup">
@@ -310,7 +309,7 @@
         .catch(function () {
           button.disabled = false;
           button.textContent = buttonLabel();
-          note.textContent = 'Sorry, your details could not be sent. Please try again or contact us at [EMAIL].';
+          note.textContent = 'Sorry, your details could not be sent. Please try again or contact us at contact@melitabikes.com.';
         });
     });
   })();

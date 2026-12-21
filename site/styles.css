@@ -9,7 +9,7 @@
   --field: #9CA3AF;
   --bg: #F3F4F6;
   --white: #FFFFFF;
-  --display: 'Bricolage Grotesque', sans-serif;
+  --display: 'Space Grotesk', sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -27,7 +27,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 
 body {
   margin: 0;
-  font-family: Inter, system-ui, sans-serif;
+  font-family: 'DM Sans', system-ui, sans-serif;
   color: var(--ink);
   background: var(--bg);
   font-size: 16px;
@@ -122,7 +122,7 @@ h2 {
   color: var(--white);
   text-decoration: none;
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 24px;
   letter-spacing: -0.02em;
 }
@@ -181,10 +181,10 @@ h2 {
 }
 .hero h1 {
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(44px, 7vw, 88px);
   line-height: 0.95;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
 }
 .hero-sub { margin: 24px 0 0; font-size: 20px; max-width: 560px; }
 .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
@@ -249,7 +249,7 @@ h2 {
 }
 .offer .eyebrow { color: var(--red); }
 .offer-price { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 4vw, 36px); line-height: 1; margin: 0; }
-.offer-price strong { display: block; font-weight: 800; font-size: clamp(72px, 14vw, 120px); color: var(--red); letter-spacing: -0.04em; }
+.offer-price strong { display: block; font-weight: 700; font-size: clamp(72px, 14vw, 120px); color: var(--red); letter-spacing: -0.04em; }
 .offer-then { margin: 12px 0 0; font-size: 20px; font-weight: 600; }
 .offer-limit { margin: 4px 0 0; color: var(--muted); }
 
@@ -326,7 +326,7 @@ h2 {
   content: counter(step);
   display: block;
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 56px;
   color: var(--red);
   line-height: 1;
