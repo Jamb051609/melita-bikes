@@ -448,3 +448,25 @@ h2 {
 }
 
 .signup-form .field-full { grid-column: 1 / -1; }
+
+/* Cut-out bike photo in the form's bottom-right corner, beside the button. The photo is
+   mirrored so its cropped edges sit flush with the form's right and bottom edges.
+   Shown only when the fields use two or more columns (456px = 2 x 220px + 16px gap). */
+.signup-form { position: relative; overflow: hidden; container-type: inline-size; }
+.signup-bike { display: none; }
+@container (min-width: 456px) {
+  .signup-form .btn,
+  .signup-form .form-note { grid-column: 1 / -2; }
+  .signup-bike { display: block; position: relative; grid-column: -2 / -1; grid-row: span 3; pointer-events: none; }
+  .signup-bike::before {
+    content: "";
+    position: absolute;
+    right: -32px; /* the form's padding */
+    bottom: -32px;
+    height: calc(100% + 40px);
+    max-width: calc(100% + 32px);
+    aspect-ratio: 379 / 520;
+    background: url("img/signup-bike.webp") left bottom / contain no-repeat; /* "left" ends up on the right once flipped */
+    transform: scaleX(-1);
+  }
+}
