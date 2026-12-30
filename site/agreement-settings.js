@@ -3,13 +3,13 @@
 // Until both are done, the homepage keeps the sign-up form and /agreement sends nothing.
 (function () {
   var settings = {
-    legalName: '',      // person or company that holds the ABN
+    legalName: 'Dominic Mifsud',      // person or company that holds the ABN
     bikeValue: '1,500', // dollars
     theftCap: '',       // dollars
     address: '2-18 Rosenthal Ave', // street address in Lane Cove
-    permittedArea: '',  // e.g. 'Greater Sydney'
+    permittedArea: 'Greater Sydney',  // e.g. 'Greater Sydney'
     maxLoadKg: '250',   // check against the bike's manual
-    trackerDays: '',    // days routine location data is kept
+    trackerDays: '30',    // days routine location data is kept
     privacyUrl: '',     // full address of the privacy policy
     gpsTracker: 'Yes',  // 'No' removes the tracking consent
     bond: '0'
