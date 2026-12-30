@@ -55,7 +55,7 @@ Update an agent's file when a lesson applies to it specifically.
 ## Lessons learned
 _(Claude adds corrections and preferences here as we work together)_
 - Delegate all website work (site, booking, logo/assets) to the **web-developer** agent.
-- The website is **melitabikes.com**. Always link to, check and refer to that address, never the `netlify.app` one.
+- The live website is **melitabikes.com**. Use that address for everything live. Use `netlify.app` addresses only for previews of unmerged changes.
 
 ## How to keep this file up to date
 - When I correct you, state a preference, or a mistake happens twice, **update this file without asking** and add a one-line note in your reply (e.g. "Updated CLAUDE.md: ...").
@@ -71,3 +71,4 @@ _(Claude adds corrections and preferences here as we work together)_
 - 2026-12-09: Lesson: website work is delegated to the web-developer agent.
 - 2026-12-09: Target market corrected to delivery riders, not tourists.
 - 2026-12-30: Lesson: always use melitabikes.com, never the netlify.app address.
+- 2026-12-30: Refined the domain rule: netlify.app addresses are for previews only.
