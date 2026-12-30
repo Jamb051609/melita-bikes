@@ -1,0 +1,109 @@
+/* Rental agreement page. Colours and buttons come from styles.css. */
+.agreement { max-width: 908px; margin: 0 auto; padding: 48px 24px 64px; }
+.agreement h1 {
+  font-family: var(--display);
+  font-size: clamp(36px, 5vw, 48px);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+.agreement h2, .agreement legend {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+[hidden] { display: none !important; }
+
+.draft-banner, .done { background: var(--white); border: 1.5px solid var(--red); border-radius: 16px; padding: 16px 20px; }
+.done { margin: 24px 0; padding: 24px; }
+.done:focus { outline: none; }
+.blank { background: #FFF3C4; }
+
+.agreement fieldset, .agreement form > section {
+  min-width: 0;
+  margin: 24px 0 0;
+  padding: 28px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--white);
+}
+/* Floated so the legend sits inside the card like a normal heading. */
+.agreement legend { float: left; width: 100%; padding: 0; margin-bottom: 16px; }
+.agreement legend + * { clear: both; }
+.hint { margin: 0 0 16px; font-size: 15px; color: var(--muted); }
+
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
+.fields .wide { grid-column: 1 / -1; }
+.agreement label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; }
+.agreement input:not([type="checkbox"]), .agreement select, .agreement textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--field);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+.agreement input[readonly] { background: var(--bg); }
+.agreement :is(input, select, textarea):focus { outline: 2px solid var(--red); outline-offset: 1px; }
+
+.fixed-terms { margin: 24px 0 16px; }
+.fixed-terms div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding: 10px 0; border-top: 1px solid var(--line); }
+.fixed-terms dt { font-weight: 500; }
+.fixed-terms dd { margin: 0; color: var(--muted); }
+
+.terms { margin-top: 16px; max-height: 480px; overflow-y: auto; border: 1.5px solid var(--line); border-radius: 12px; padding: 4px 20px 16px; }
+.terms h3 { margin: 24px 0 8px; font-size: 18px; }
+.terms p { margin: 0 0 10px; }
+.terms ul { margin: 0 0 12px; padding-left: 24px; }
+
+.consent { padding: 20px 0; border-top: 1px solid var(--line); }
+.consent p { margin: 8px 0 12px; }
+.consent > label:not(.check) { max-width: 260px; }
+.agreement .check { flex-direction: row; gap: 12px; align-items: flex-start; margin: 12px 0 20px; font-weight: 400; }
+.check input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--red); }
+.agreement fieldset > h3 { margin: 24px 0 4px; }
+.agreement small { font-size: 14px; font-weight: 400; color: var(--muted); }
+#signature-pad { display: block; width: 100%; max-width: 600px; aspect-ratio: 3; border: 1.5px dashed var(--field); border-radius: 12px; background: var(--white); touch-action: none; cursor: crosshair; }
+.link-button { margin: 8px 0 16px; padding: 8px 0; border: 0; background: none; color: var(--red-dark); font-weight: 500; text-decoration: underline; cursor: pointer; }
+.consent > label:has([type="file"]) { max-width: 600px; }
+
+.form-status { margin: 24px 0 16px; font-weight: 500; }
+.form-status:empty { margin: 0 0 24px; }
+.agreement form > .btn { width: 100%; font-size: 17px; }
+
+/* Completed copy */
+.pickup { display: none; }
+.is-done .pickup { display: block; }
+.is-done :is(#signature-pad, .link-button, .agreement small, fieldset > .hint:not(.fixed-terms + .hint), .consent .hint) { display: none; }
+.signature-image { display: block; max-width: 300px; max-height: 120px; object-fit: contain; object-position: left; }
+.pickup table { width: 100%; border-collapse: collapse; }
+.pickup :is(th, td) { padding: 8px 10px; border: 1px solid var(--field); text-align: left; font-weight: 500; }
+.pickup :is(th, td):not(:first-child) { width: 32%; }
+.pickup tr { break-inside: avoid; }
+.answer { font-weight: 400; min-height: 1.55em; padding-bottom: 6px; border-bottom: 1px solid var(--field); overflow-wrap: anywhere; white-space: pre-wrap; }
+.is-done .terms { max-height: none; }
+.is-done .agreement .fields label { justify-content: flex-start; }
+
+@media (max-width: 500px) {
+  .agreement { padding: 32px 16px 48px; }
+  .agreement fieldset, .agreement form > section { padding: 20px 16px; }
+}
+
+@media print {
+  @page { size: A4; margin: 16mm; }
+  body { background: var(--white); font-size: 10.5pt; }
+  .site-header, .site-footer, .done { display: none !important; }
+  .agreement { max-width: none; padding: 0; }
+  .agreement h1 { font-size: 24pt; }
+  .agreement h2, .agreement legend { font-size: 15pt; }
+  .agreement fieldset, .agreement form > section { padding: 0; margin-top: 18pt; border-radius: 0; }
+  .fields { grid-template-columns: 1fr 1fr; gap: 8pt 16pt; }
+  .terms { max-height: none; overflow: visible; border: 0; padding: 0; }
+  .terms h3 { font-size: 12pt; break-after: avoid; }
+  .consent, .fixed-terms div { break-inside: avoid; }
+  .agreement .pickup { break-before: page; margin-top: 0; }
+}
