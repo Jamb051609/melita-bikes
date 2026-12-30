@@ -20,6 +20,7 @@
     if (value) el.textContent = value;
     else el.classList.add('blank');
   });
+  document.getElementById('privacy-policy').hidden = !SETTINGS.privacyUrl;
   document.getElementById('draft-banner').hidden = live;
   document.body.classList.toggle('is-draft', !live);
   button.textContent = live ? 'Sign agreement' : 'Try the form (nothing is sent)';

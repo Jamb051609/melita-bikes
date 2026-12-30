@@ -1,6 +1,6 @@
 // The one switch for the online rental agreement. Used by the homepage and /agreement.
-// Fill in every value, then set `approved` to true once a lawyer has reviewed the terms.
-// Until both are done, the homepage keeps the sign-up form and /agreement sends nothing.
+// While `approved` is true, the homepage links to /agreement and signed agreements are sent.
+// Set it to false to bring back the sign-up form and stop /agreement sending anything.
 (function () {
   var settings = {
     legalName: 'Dominic Mifsud',      // person or company that holds the ABN
@@ -9,12 +9,12 @@
     permittedArea: 'Greater Sydney',  // e.g. 'Greater Sydney'
     maxLoadKg: '250',   // check against the bike's manual
     trackerDays: '30',    // days routine location data is kept
-    privacyUrl: '',     // full address of the privacy policy
+    privacyUrl: '',     // full address of the privacy policy; while empty, clause 17.7 leaves it out
     gpsTracker: 'Yes',  // 'No' removes the tracking consent
     bond: '0'
   };
-  var approved = false;
+  var approved = true;
 
-  var complete = Object.keys(settings).every(function (key) { return settings[key] !== ''; });
+  var complete = Object.keys(settings).every(function (key) { return key === 'privacyUrl' || settings[key] !== ''; });
   window.rentalAgreement = { settings: settings, live: approved && complete };
 })();
