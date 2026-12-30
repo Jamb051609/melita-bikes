@@ -4,13 +4,11 @@
 (function () {
   var settings = {
     legalName: '',      // person or company that holds the ABN
-    bikeValue: '',      // dollars, e.g. '1500'
+    bikeValue: '1,500', // dollars
     theftCap: '',       // dollars
-    address: '',        // street address in Lane Cove
+    address: '2-18 Rosenthal Ave', // street address in Lane Cove
     permittedArea: '',  // e.g. 'Greater Sydney'
-    maxLoadKg: '',
-    serviceKm: '',
-    serviceWeeks: '',
+    maxLoadKg: '250',   // check against the bike's manual
     trackerDays: '',    // days routine location data is kept
     privacyUrl: '',     // full address of the privacy policy
     gpsTracker: 'Yes',  // 'No' removes the tracking consent
