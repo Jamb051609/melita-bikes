@@ -76,9 +76,19 @@
           <select name="package" id="package" required>
             <option value="">Select a package</option>
             <option data-first-week="49" data-weekly="49">Standard: $49 a week</option>
-            <option data-first-week="29" data-weekly="49">Launch offer: $29 first week, then $49 a week</option>
+            <option id="package-launch" data-first-week="29" data-weekly="49">Launch offer: $29 first week, then $49 a week</option>
           </select>
         </label>
+        <label>Delivery platform
+          <select name="platform" required>
+            <option value="">Select a platform</option>
+            <option>Uber Eats</option>
+            <option>DoorDash</option>
+            <option>Menulog</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label><span id="referred-label">Referred by (optional)</span><input name="referred-by" autocomplete="off" placeholder="Name of the rider who referred you"></label>
         <label>Pick-up date (Start Date)<input type="date" name="pick-up-date" id="start-date" required></label>
         <label>End Date (16 weeks, or earlier with 7 days’ notice)<input name="end-date" id="end-date" readonly placeholder="Set by the pick-up date"></label>
         <label>Weekly payment day<input name="payment-day" id="payment-day" readonly placeholder="Set by the pick-up date"></label>
@@ -317,6 +327,7 @@
   <span>ABN 83 752 643 763</span>
 </footer>
 
+<script src="/agreement-settings.js"></script>
 <script src="/agreement.js"></script>
 </body>
 </html>

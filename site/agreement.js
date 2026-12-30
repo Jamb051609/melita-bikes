@@ -1,21 +1,7 @@
-// Rental agreement form. Fill in every setting below, then set `approved` to true once a
-// lawyer has reviewed the terms. Until then the page is a draft and never sends anything.
+// Rental agreement form. Business details and the on switch are in agreement-settings.js.
 (function () {
-  var SETTINGS = {
-    legalName: '',      // person or company that holds the ABN
-    bikeValue: '',      // dollars, e.g. '1500'
-    theftCap: '',       // dollars
-    address: '',        // street address in Lane Cove
-    permittedArea: '',  // e.g. 'Greater Sydney'
-    maxLoadKg: '',
-    serviceKm: '',
-    serviceWeeks: '',
-    trackerDays: '',    // days routine location data is kept
-    privacyUrl: '',     // full address of the privacy policy
-    gpsTracker: 'Yes',  // 'No' removes the tracking consent
-    bond: '0'
-  };
-  var approved = false;
+  var SETTINGS = window.rentalAgreement.settings;
+  var live = window.rentalAgreement.live;
   var HIRE_DAYS = 112; // 16 weeks (clause 1.2)
   var MAX_UPLOAD = 7.5 * 1024 * 1024; // Netlify rejects form posts over 8 MB in total
 
@@ -28,9 +14,6 @@
   var pad = document.getElementById('signature-pad');
   var signatureFile = document.getElementById('signature-file');
   var dob = form.elements['date-of-birth'];
-
-  var complete = Object.keys(SETTINGS).every(function (key) { return SETTINGS[key] !== ''; });
-  var live = approved && complete;
 
   document.querySelectorAll('[data-setting]').forEach(function (el) {
     var value = SETTINGS[el.getAttribute('data-setting')];
@@ -82,6 +65,14 @@
     document.getElementById('weekly-fee').textContent = chosen ? '$' + prices.weekly + ' a week, charged in advance' : 'Select a package';
   }
   packages.addEventListener('change', syncPackage);
+
+  // Offer passed on from the homepage: /agreement?offer=launch or ?offer=referral.
+  var offer = new URLSearchParams(location.search).get('offer');
+  if (offer === 'launch') document.getElementById('package-launch').selected = true;
+  if (offer === 'referral') {
+    form.elements['referred-by'].required = true;
+    document.getElementById('referred-label').textContent = 'Referred by';
+  }
   syncPackage();
 
   start.min = today();
