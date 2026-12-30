@@ -225,7 +225,7 @@
         </ul>
         <p>17.3 We will not use location data to monitor your work performance or sell it to anyone. We may share it with NSW Police, our tracking provider, an insurer, a court or tribunal, or a person helping us recover the Bike, where reasonably needed for those purposes.</p>
         <p>17.4 We will delete routine location data after <span data-setting="trackerDays">[NUMBER]</span> days, unless we need it for an incident, dispute or legal requirement.</p>
-        <p>17.5 You consent to this tracking by signing the tracking consent below. You may withdraw consent in writing. If you do, the hire ends and you must return the Bike within 1 Business Day. Your consent continues until the Bike is returned.</p>
+        <p>17.5 You consent to this tracking by accepting the tracking consent below. You may withdraw consent in writing. If you do, the hire ends and you must return the Bike within 1 Business Day. Your consent continues until the Bike is returned.</p>
         <p>17.6 You must not remove, block or interfere with the tracker.</p>
         <p>17.7 We collect your personal information to manage the hire, take payment, meet legal requirements and recover the Bike. We handle it as described in our privacy policy at <span data-setting="privacyUrl">[PRIVACY POLICY LINK]</span>. You may ask to see or correct it at any time.</p>
         <h3>18. Complaints and disputes</h3>
@@ -255,17 +255,17 @@
 
     <fieldset>
       <legend>4. Authorities and Signatures</legend>
-      <p class="hint">Each authority is separate. Enter your initials only if you agree to it.</p>
+      <p class="hint">Each authority is separate. Tick each box only if you agree to it.</p>
       <div class="consent">
         <h3>Card authority</h3>
         <p>I authorise Melita Bikes to save my card with Stripe and charge it when I am not present, as set out in clause 5. This covers the Weekly Fee each week and, after an itemised notice and 5 Business Days to respond, the other amounts listed in clause 5.1, such as repair costs, fines, recovery costs and the actual loss of the Bike up to the limits in clause 5.4.</p>
         <p class="hint">Do not enter card details on this page. Your card is saved separately through Stripe.</p>
-        <label>Rider initials<input name="card-authority-initials" maxlength="6" autocomplete="off" required></label>
+        <label class="check"><input type="checkbox" name="card-authority" value="Yes" required><span>I agree to the card authority.</span></label>
       </div>
       <div class="consent" id="gps-consent">
         <h3>GPS tracking consent</h3>
         <p>I understand that the Bike contains a GPS tracker that may not be visible and that records its location at all times. I consent to its installation, use and maintenance as set out in clause 17, until the Bike is returned.</p>
-        <label>Rider initials<input name="gps-consent-initials" id="gps-initials" maxlength="6" autocomplete="off" required></label>
+        <label class="check"><input type="checkbox" name="gps-consent" id="gps-agree" value="Yes" required><span>I consent to GPS tracking of the Bike.</span></label>
       </div>
       <div class="consent">
         <h3>Rental agreement acceptance</h3>

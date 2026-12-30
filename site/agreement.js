@@ -25,7 +25,7 @@
   var button = document.getElementById('submit');
   var start = document.getElementById('start-date');
   var end = document.getElementById('end-date');
-  var gpsInitials = document.getElementById('gps-initials');
+  var gpsAgree = document.getElementById('gps-agree');
   var pad = document.getElementById('signature-pad');
   var signatureFile = document.getElementById('signature-file');
   var dob = form.elements['date-of-birth'];
@@ -78,7 +78,7 @@
 
   var tracked = SETTINGS.gpsTracker === 'Yes';
   document.getElementById('gps-consent').hidden = !tracked;
-  gpsInitials.required = tracked;
+  gpsAgree.required = tracked;
 
   // Signature: drawn in the box or attached as an image. Using one clears the other.
   var ink = pad.getContext('2d');
