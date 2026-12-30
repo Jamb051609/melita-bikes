@@ -13,7 +13,6 @@
     trackerDays: '',    // days routine location data is kept
     privacyUrl: '',     // full address of the privacy policy
     gpsTracker: 'Yes',  // 'No' removes the tracking consent
-    weeklyFee: '49',
     bond: '0'
   };
   var approved = false;
@@ -71,6 +70,19 @@
     var limit = (Number(on.slice(0, 4)) - 18) + on.slice(4);
     dob.setCustomValidity(dob.value && dob.value > limit ? 'Riders must be 18 or over on the pick-up date.' : '');
   }
+
+  // The fees shown, and the fees recorded with the agreement, follow the selected package.
+  var packages = document.getElementById('package');
+  function syncPackage() {
+    var prices = packages.selectedOptions[0].dataset;
+    var chosen = packages.value !== '';
+    form.elements['first-week-fee'].value = chosen ? prices.firstWeek : '';
+    form.elements['weekly-fee'].value = chosen ? prices.weekly : '';
+    document.getElementById('first-week-fee').textContent = chosen ? '$' + prices.firstWeek + ', paid at pick-up' : 'Select a package';
+    document.getElementById('weekly-fee').textContent = chosen ? '$' + prices.weekly + ' a week, charged in advance' : 'Select a package';
+  }
+  packages.addEventListener('change', syncPackage);
+  syncPackage();
 
   start.min = today();
   start.addEventListener('change', syncDates);
@@ -201,7 +213,6 @@
     data.set('legal-name', SETTINGS.legalName);
     data.set('bike-value', SETTINGS.bikeValue);
     data.set('theft-cap', SETTINGS.theftCap);
-    data.set('weekly-fee', SETTINGS.weeklyFee);
     data.set('bond', SETTINGS.bond);
     // No Content-Type header: the browser adds the multipart boundary itself.
     return fetch('/', { method: 'POST', body: data }).then(function (res) {

@@ -44,6 +44,7 @@
     <input type="hidden" name="legal-name">
     <input type="hidden" name="bike-value">
     <input type="hidden" name="theft-cap">
+    <input type="hidden" name="first-week-fee">
     <input type="hidden" name="weekly-fee">
     <input type="hidden" name="bond">
     <p class="visually-hidden" aria-hidden="true">
@@ -71,10 +72,11 @@
       <legend>2. Hire Details</legend>
       <div class="fields">
         <label class="wide">Rental package
-          <select name="package" required>
+          <!-- To add or change a package, edit its text and both prices here. The fees below follow the selection. -->
+          <select name="package" id="package" required>
             <option value="">Select a package</option>
-            <option>Standard: $49 a week</option>
-            <option>Launch offer: $29 first week, then $49 a week</option>
+            <option data-first-week="49" data-weekly="49">Standard: $49 a week</option>
+            <option data-first-week="29" data-weekly="49">Launch offer: $29 first week, then $49 a week</option>
           </select>
         </label>
         <label>Pick-up date (Start Date)<input type="date" name="pick-up-date" id="start-date" required></label>
@@ -82,7 +84,8 @@
         <label>Weekly payment day<input name="payment-day" id="payment-day" readonly placeholder="Set by the pick-up date"></label>
       </div>
       <dl class="fixed-terms">
-        <div><dt>Weekly Fee after the first week</dt><dd>$<span data-setting="weeklyFee">49</span>, charged in advance</dd></div>
+        <div><dt>First week</dt><dd id="first-week-fee" aria-live="polite">Select a package</dd></div>
+        <div><dt>Weekly Fee after the first week</dt><dd id="weekly-fee" aria-live="polite">Select a package</dd></div>
         <div><dt>Bond</dt><dd>$<span data-setting="bond">0</span></dd></div>
         <div><dt>Bike Value, including equipment</dt><dd>$<span data-setting="bikeValue">[BIKE VALUE]</span></dd></div>
         <div><dt>Theft Cap (clause 11.4)</dt><dd>$<span data-setting="theftCap">[THEFT CAP]</span></dd></div>
