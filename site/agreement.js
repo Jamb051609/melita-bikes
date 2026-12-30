@@ -203,7 +203,6 @@
     data.set('signed-at', signedAt.toISOString());
     data.set('legal-name', SETTINGS.legalName);
     data.set('bike-value', SETTINGS.bikeValue);
-    data.set('theft-cap', SETTINGS.theftCap);
     data.set('bond', SETTINGS.bond);
     // No Content-Type header: the browser adds the multipart boundary itself.
     return fetch('/', { method: 'POST', body: data }).then(function (res) {

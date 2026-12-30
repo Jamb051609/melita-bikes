@@ -5,7 +5,6 @@
   var settings = {
     legalName: 'Dominic Mifsud',      // person or company that holds the ABN
     bikeValue: '1,500', // dollars
-    theftCap: '',       // dollars
     address: '2-18 Rosenthal Ave', // street address in Lane Cove
     permittedArea: 'Greater Sydney',  // e.g. 'Greater Sydney'
     maxLoadKg: '250',   // check against the bike's manual

@@ -43,7 +43,6 @@
     <input type="hidden" name="signed-at">
     <input type="hidden" name="legal-name">
     <input type="hidden" name="bike-value">
-    <input type="hidden" name="theft-cap">
     <input type="hidden" name="first-week-fee">
     <input type="hidden" name="weekly-fee">
     <input type="hidden" name="bond">
@@ -98,7 +97,6 @@
         <div><dt>Weekly Fee after the first week</dt><dd id="weekly-fee" aria-live="polite">Select a package</dd></div>
         <div><dt>Bond</dt><dd>$<span data-setting="bond">0</span></dd></div>
         <div><dt>Bike Value, including equipment</dt><dd>$<span data-setting="bikeValue">[BIKE VALUE]</span></dd></div>
-        <div><dt>Theft Cap (clause 11.4)</dt><dd>$<span data-setting="theftCap">[THEFT CAP]</span></dd></div>
         <div><dt>GPS tracker fitted</dt><dd><span data-setting="gpsTracker">Yes</span></dd></div>
         <div><dt>Equipment supplied</dt><dd>Battery, charger, lock and keys</dd></div>
         <div><dt>Pick-up and return location</dt><dd><span data-setting="address">[STREET ADDRESS]</span>, Lane Cove NSW</dd></div>
@@ -137,7 +135,7 @@
         </ul>
         <p>5.2 Before charging any amount other than a Weekly Fee, we will send you a written notice that sets out the amount, how it was calculated and the supporting evidence, such as photos, a repair quote or invoice. You will have 5 Business Days to respond.</p>
         <p>5.3 If you dispute the amount within that time, we will charge only the part you accept until the dispute is resolved under clause 18.</p>
-        <p>5.4 The most we may charge under clause 5.2 for loss of, or damage to, the Bike is the Bike Value, or the Theft Cap where clause 11.4 applies.</p>
+        <p>5.4 The most we may charge under clause 5.2 for loss of, or damage to, the Bike is the Bike Value.</p>
         <p>5.5 You may withdraw this authority at any time by written notice. If you do, you must arrange another payment method we accept or return the Bike. You must still pay any amount already owing.</p>
         <p>5.6 We do not store your full card details. This clause does not affect your right to dispute a charge with your bank.</p>
         <h3>6. Bond</h3>
@@ -185,11 +183,10 @@
           <li>return the keys, charger and any other equipment you still have within 2 Business Days.</li>
         </ul>
         <p>11.2 If the Bike is in an accident, you must stop, give help and exchange details as the law requires, and send us a written description and photos within 24 hours, or as soon as you reasonably can if you are injured.</p>
-        <p>11.3 If the Bike is lost, or is stolen and clause 11.4 does not apply, you must pay our actual loss. Our actual loss is the reasonable cost of replacing the Bike and equipment with items of similar age and condition. It is never more than the Bike Value.</p>
-        <p>11.4 If the Bike is stolen and you complied with clauses 10 and 11.1, you must pay our actual loss or the Theft Cap, whichever is less.</p>
-        <p>11.5 You do not pay for loss or damage to the extent that we caused it, or that a fault in the Bike caused it.</p>
-        <p>11.6 The Weekly Fee stops on the day you report the theft to us and to NSW Police.</p>
-        <p>11.7 If we recover the Bike after you have paid for it, we will refund what you paid within 10 Business Days, less any reasonable repair and recovery costs you are responsible for.</p>
+        <p>11.3 <strong>If the Bike is lost or stolen during the hire, you must pay our actual loss, even if you locked it and were not at fault.</strong> Our actual loss is the reasonable cost of replacing the Bike and equipment with items of similar age and condition. It is never more than the Bike Value.</p>
+        <p>11.4 You do not pay for loss or damage to the extent that we caused it, or that a fault in the Bike caused it.</p>
+        <p>11.5 The Weekly Fee stops on the day you report the theft to us and to NSW Police.</p>
+        <p>11.6 If we recover the Bike after you have paid for it, we will refund what you paid within 10 Business Days, less any reasonable repair and recovery costs you are responsible for.</p>
         <h3>12. Returning the Bike</h3>
         <p>12.1 You must return the Bike and all equipment to the return location by the End Date, or by the earlier date on which the hire ends. The Bike must be in the condition recorded in the Condition Report, apart from fair wear and tear.</p>
         <p>12.2 We will inspect the Bike with you at return where possible, and give you a written receipt.</p>
@@ -202,7 +199,7 @@
           <li>recover the reasonable cost of collecting it; and</li>
           <li>treat the Bike as lost, and charge our actual loss up to the Bike Value after giving notice under clause 5.2.</li>
         </ul>
-        <p>12.5 We will not enter your home without permission, use force or threaten you. Clause 11.7 applies if the Bike is recovered after you have paid for it.</p>
+        <p>12.5 We will not enter your home without permission, use force or threaten you. Clause 11.6 applies if the Bike is recovered after you have paid for it.</p>
         <h3>13. Ending the hire with notice</h3>
         <p>13.1 You may end the hire at any time by giving us 7 days’ written notice.</p>
         <p>13.2 We may end the hire by giving you 7 days’ written notice.</p>
@@ -260,7 +257,6 @@
         <p><strong>Bike</strong> means the e-bike in the Hire Details, with its battery, tracker and supplied equipment, and any spare bike we provide.</p>
         <p><strong>Bike Value</strong> means the value shown in the Hire Details, being our reasonable estimate of the value of the Bike and equipment at the Start Date.</p>
         <p><strong>Business Day</strong> means a day other than a Saturday, Sunday or public holiday in Sydney.</p>
-        <p><strong>Theft Cap</strong> means the amount shown in the Hire Details.</p>
         <p>Other capitalised terms have the meaning given in the Hire Details.</p>
       </div>
     </section>
@@ -270,7 +266,7 @@
       <p class="hint">Each authority is separate. Tick each box only if you agree to it.</p>
       <div class="consent">
         <h3>Card authority</h3>
-        <p>I authorise Melita Bikes to save my card with Stripe and charge it when I am not present, as set out in clause 5. This covers the Weekly Fee each week and, after an itemised notice and 5 Business Days to respond, the other amounts listed in clause 5.1, such as repair costs, fines, recovery costs and the actual loss of the Bike up to the limits in clause 5.4.</p>
+        <p>I authorise Melita Bikes to save my card with Stripe and charge it when I am not present, as set out in clause 5. This covers the Weekly Fee each week and, after an itemised notice and 5 Business Days to respond, the other amounts listed in clause 5.1, such as repair costs, fines, recovery costs and the actual loss of the Bike up to the limit in clause 5.4.</p>
         <p class="hint">Do not enter card details on this page. Your card is saved separately through Stripe.</p>
         <label class="check"><input type="checkbox" name="card-authority" value="Yes" required><span>I agree to the card authority.</span></label>
       </div>
