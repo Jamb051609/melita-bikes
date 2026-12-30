@@ -32,13 +32,20 @@
   <section class="done" id="done" tabindex="-1" hidden>
     <h2>Agreement complete</h2>
     <p id="done-text"></p>
+    <!-- Shown when online payment is on (netlify/functions/payment.mjs). -->
+    <div id="payment" hidden>
+      <h3>Next: pay for your first week</h3>
+      <p id="payment-text" role="status">Preparing your secure payment page…</p>
+      <a class="btn btn-red" id="pay" target="_blank" rel="noopener" hidden></a>
+    </div>
     <button type="button" class="btn btn-red" id="print">Print or save as PDF</button>
   </section>
 
   <!-- data-netlify: Netlify reads the field names from this HTML when the site deploys, so every field must be here. -->
   <form id="agreement-form" name="rental-agreement" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
     <input type="hidden" name="form-name" value="rental-agreement">
-    <input type="hidden" name="agreement-version" value="2026-12-30">
+    <input type="hidden" name="agreement-version" value="2026-12-30b">
+    <input type="hidden" name="agreement-reference">
     <!-- Filled in by agreement.js at signing, so each record shows the terms that applied. -->
     <input type="hidden" name="signed-at">
     <input type="hidden" name="legal-name">
@@ -71,11 +78,11 @@
       <legend>2. Hire Details</legend>
       <div class="fields">
         <label class="wide">Rental package
-          <!-- To add or change a package, edit its text and both prices here. The fees below follow the selection. -->
+          <!-- To add or change a package, edit its text and both prices here, and in netlify/functions/payment.mjs. The fees below follow the selection. -->
           <select name="package" id="package" required>
             <option value="">Select a package</option>
-            <option data-first-week="49" data-weekly="49">Standard: $49 a week</option>
-            <option id="package-launch" data-first-week="29" data-weekly="49">Launch offer: $29 first week, then $49 a week</option>
+            <option data-package="standard" data-first-week="49" data-weekly="49">Standard: $49 a week</option>
+            <option id="package-launch" data-package="launch" data-first-week="29" data-weekly="49">Launch offer: $29 first week, then $49 a week</option>
           </select>
         </label>
         <label>Delivery platform
@@ -122,10 +129,11 @@
         <p>3.2 Only you may ride the Bike.</p>
         <p>3.3 You must tell us within 2 Business Days if your address, mobile number, email or payment card changes.</p>
         <h3>4. Weekly Fee</h3>
-        <p>4.1 You must pay the first week at pick-up and the Weekly Fee in advance on the weekly payment day shown in the Hire Details.</p>
+        <p>4.1 You must pay the first week online after signing, or at pick-up if we agree, and the Weekly Fee in advance on the weekly payment day shown in the Hire Details.</p>
         <p>4.2 The Weekly Fee stays the same until the End Date.</p>
         <p>4.3 The Weekly Fee includes the Bike, battery, charger, lock, and the servicing and repairs described in clause 9.</p>
         <p>4.4 If the hire ends part-way through a week you have paid for, we will refund the unused days within 10 Business Days after the Bike is returned. We may first deduct any amount you owe under this agreement, after giving you an itemised statement.</p>
+        <p>4.5 If you have paid the first week and the hire does not start, we will refund it in full within 10 Business Days.</p>
         <h3>5. Payment by saved card</h3>
         <p>5.1 You authorise us to save your payment card with our payment provider, Stripe, and to charge it without you being present for:</p>
         <ul>
