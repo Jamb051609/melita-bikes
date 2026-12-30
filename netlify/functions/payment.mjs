@@ -4,16 +4,16 @@
 //   GET  /api/payment                 is online payment on, and is the launch offer still available?
 //   POST /api/payment                 start a payment; returns the Stripe page to open
 //   GET  /api/payment?session_id=...  has this payment gone through?
-//   POST /api/stripe-webhook          Stripe calls this after each payment (event: checkout.session.completed)
+//
+// Weekly charges have no end date. When a bike comes back, cancel the rider's subscription in Stripe.
 
 const DAY = 24 * 60 * 60;
-const HIRE_WEEKS = 16; // clause 1.2 of the agreement
 const WEEKLY = 4900; // cents. Keep in step with the packages in site/agreement.html.
 const LAUNCH = { id: 'melita-launch-offer', off: 2000, places: 5 };
 const PACKAGES = { standard: {}, launch: { coupon: LAUNCH.id } };
 
 export const config = {
-  path: ['/api/payment', '/api/stripe-webhook'],
+  path: '/api/payment',
   rateLimit: { windowLimit: 40, windowSize: 60, aggregateBy: ['ip', 'domain'] }
 };
 
@@ -101,39 +101,21 @@ async function start(req) {
   return Response.json({ url: (await stripe('POST', 'checkout/sessions', params)).url });
 }
 
-// Look the payment up in Stripe and make sure weekly charges stop at the End Date. Safe to run twice.
-// Checkout cannot set an end date itself, which is why the webhook is needed.
-async function confirm(sessionId) {
+async function isPaid(sessionId) {
   if (!/^cs_\w+$/.test(sessionId)) return false;
-  const session = await stripe('GET', `checkout/sessions/${sessionId}?expand[]=subscription`);
-  if (session.status !== 'complete' || session.payment_status !== 'paid') return false;
-  const sub = session.subscription;
-  if (sub && sub.status !== 'canceled' && !sub.cancel_at && !sub.metadata.end_date_set) {
-    await stripe('POST', 'subscriptions/' + sub.id, {
-      cancel_at: sub.trial_end + (HIRE_WEEKS - 1) * 7 * DAY,
-      'metadata[end_date_set]': 'yes' // so a later change made by hand in Stripe is never overwritten
-    });
-  }
-  return true;
+  const session = await stripe('GET', 'checkout/sessions/' + sessionId);
+  return session.status === 'complete' && session.payment_status === 'paid';
 }
 
 export default async (req) => {
-  const url = new URL(req.url);
   const ready = Boolean(process.env.STRIPE_SECRET_KEY);
   try {
-    if (url.pathname === '/api/stripe-webhook') {
-      if (req.method !== 'POST' || !ready) return new Response(null, { status: 404 });
-      // Only the id is used, and everything else is read back from Stripe, so a forged call can do nothing.
-      const event = await req.json().catch(() => ({}));
-      if (event?.type === 'checkout.session.completed') await confirm(String(event.data?.object?.id));
-      return new Response('ok');
-    }
     if (req.method === 'POST') return ready ? await start(req) : Response.json({ error: 'off' }, { status: 503 });
-    const sessionId = url.searchParams.get('session_id');
-    if (sessionId) return Response.json({ paid: ready && await confirm(sessionId) });
+    const sessionId = new URL(req.url).searchParams.get('session_id');
+    if (sessionId) return Response.json({ paid: ready && await isPaid(sessionId) });
     return Response.json({ ready, launchAvailable: !ready || (await launchCoupon()).valid });
   } catch (error) {
     console.error('Payment error:', error.code || '', error.message);
-    return Response.json({ error: 'failed' }, { status: 502 }); // Stripe retries the webhook after an error
+    return Response.json({ error: 'failed' }, { status: 502 });
   }
 };
