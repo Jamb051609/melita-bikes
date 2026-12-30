@@ -2,14 +2,12 @@
 (function () {
   var SETTINGS = window.rentalAgreement.settings;
   var live = window.rentalAgreement.live;
-  var HIRE_DAYS = 112; // 16 weeks (clause 1.2)
   var MAX_UPLOAD = 7.5 * 1024 * 1024; // Netlify rejects form posts over 8 MB in total
 
   var form = document.getElementById('agreement-form');
   var status = document.getElementById('form-status');
   var button = document.getElementById('submit');
   var start = document.getElementById('start-date');
-  var end = document.getElementById('end-date');
   var gpsAgree = document.getElementById('gps-agree');
   var pad = document.getElementById('signature-pad');
   var signatureFile = document.getElementById('signature-file');
@@ -28,12 +26,6 @@
 
   // Dates are handled in UTC so daylight saving never shifts a day.
   function toDate(value) { return new Date(value + 'T00:00:00Z'); }
-  function toValue(date) { return date.toISOString().slice(0, 10); }
-  function addDays(value, days) {
-    var date = toDate(value);
-    date.setUTCDate(date.getUTCDate() + days);
-    return toValue(date);
-  }
   // Today's date in Sydney, as YYYY-MM-DD.
   function today() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' }); }
 
@@ -44,7 +36,6 @@
 
   function syncDates() {
     var chosen = start.value;
-    end.value = chosen ? formatDate(addDays(chosen, HIRE_DAYS), { dateStyle: 'long' }) : '';
     form.elements['payment-day'].value = chosen ? formatDate(chosen, { weekday: 'long' }) : '';
     checkAge();
   }
