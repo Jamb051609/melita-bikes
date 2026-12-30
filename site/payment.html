@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment | Melita Bikes</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/agreement.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner wrap">
+    <a href="/" class="logo"><img src="/img/logo-red.png" alt="Melita Bikes" width="114" height="24"></a>
+  </div>
+</header>
+
+<!-- Riders return here from Stripe, with ?session_id=... after paying or without it if they went back. -->
+<main class="agreement" aria-live="polite">
+  <h1 id="title">Checking your payment…</h1>
+  <p id="message"></p>
+  <ul id="next" hidden>
+    <li>We will contact you to confirm your pick-up.</li>
+    <li>Please bring the originals of both IDs to <span id="address"></span>, Lane Cove NSW.</li>
+    <li>Your signed agreement is still open in the other tab. Please save a copy if you have not done so.</li>
+  </ul>
+  <a class="btn btn-red" id="resume" hidden>Return to payment</a>
+  <noscript><p>This page needs JavaScript. To check your payment, please email contact@melitabikes.com.</p></noscript>
+</main>
+
+<footer class="site-footer wrap">
+  <span class="footer-brand"><img src="/img/logo-red.png" alt="" width="77" height="16"> © 2026 Melita Bikes · Sydney, NSW</span>
+  <span>ABN 83 752 643 763</span>
+</footer>
+
+<script src="/agreement-settings.js"></script>
+<script>
+  (function () {
+    function show(title, message) {
+      document.getElementById('title').textContent = title;
+      document.getElementById('message').textContent = message;
+    }
+    var sessionId = new URLSearchParams(location.search).get('session_id');
+
+    if (!sessionId) {
+      show('Payment not completed', 'You have not been charged. Your signed agreement has been received, and you can pay for your first week when you are ready.');
+      var saved = null;
+      try { saved = JSON.parse(localStorage.getItem('melita-payment')); } catch (e) { /* storage is off */ }
+      // Stripe's payment page stays open for 24 hours.
+      if (saved && Date.now() - saved.at < 23 * 60 * 60 * 1000 && saved.url.indexOf('https://checkout.stripe.com/') === 0) {
+        var resume = document.getElementById('resume');
+        resume.href = saved.url;
+        resume.hidden = false;
+      } else {
+        document.getElementById('message').textContent += ' Please email contact@melitabikes.com for a new payment link.';
+      }
+      return;
+    }
+
+    fetch('/api/payment?session_id=' + encodeURIComponent(sessionId))
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function (result) {
+        if (!result.paid) throw new Error('not paid');
+        try { localStorage.removeItem('melita-payment'); } catch (e) { /* storage is off */ }
+        document.getElementById('address').textContent = window.rentalAgreement.settings.address;
+        document.getElementById('next').hidden = false;
+        show('Payment received', 'Thank you. Your first week is paid and your card is saved with Stripe for the weekly fee.');
+      })
+      .catch(function () {
+        show('We could not confirm your payment', 'Please do not pay again. Refresh this page in a minute, or email contact@melitabikes.com and we will check it for you.');
+      });
+  })();
+</script>
+</body>
+</html>

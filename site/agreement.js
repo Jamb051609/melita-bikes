@@ -48,12 +48,13 @@
 
   // The fees shown, and the fees recorded with the agreement, follow the selected package.
   var packages = document.getElementById('package');
+  var payOnline = false; // set below once the site confirms that online payment is on
   function syncPackage() {
     var prices = packages.selectedOptions[0].dataset;
     var chosen = packages.value !== '';
     form.elements['first-week-fee'].value = chosen ? prices.firstWeek : '';
     form.elements['weekly-fee'].value = chosen ? prices.weekly : '';
-    document.getElementById('first-week-fee').textContent = chosen ? '$' + prices.firstWeek + ', paid at pick-up' : 'Select a package';
+    document.getElementById('first-week-fee').textContent = chosen ? '$' + prices.firstWeek + (payOnline ? ', paid online after you sign' : ', paid at pick-up') : 'Select a package';
     document.getElementById('weekly-fee').textContent = chosen ? '$' + prices.weekly + ' a week, charged in advance' : 'Select a package';
   }
   packages.addEventListener('change', syncPackage);
@@ -66,6 +67,20 @@
     document.getElementById('referred-label').textContent = 'Referred by';
   }
   syncPackage();
+
+  // If this check fails, the form works as before and the first week is paid at pick-up.
+  if (live) {
+    fetch('/api/payment').then(function (res) { return res.ok ? res.json() : {}; }).then(function (payment) {
+      payOnline = payment.ready === true;
+      if (payOnline && !payment.launchAvailable) {
+        var launch = document.getElementById('package-launch');
+        if (launch.selected) packages.value = '';
+        launch.disabled = true;
+        launch.textContent = 'Launch offer: all places taken';
+      }
+      syncPackage();
+    }).catch(function () {});
+  }
 
   start.min = today();
   start.addEventListener('change', syncDates);
@@ -155,7 +170,7 @@
   }
 
   // Lock the page as the signed copy, ready to print or save as a PDF.
-  function finish(signedAt, files) {
+  function finish(signedAt, files, order) {
     var when = signedAt.toLocaleString('en-AU', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Australia/Sydney' });
     form.querySelectorAll('input, select, textarea').forEach(function (el) {
       if (el.type === 'hidden' || el.name === 'bot-field' || el.type === 'checkbox') { el.disabled = true; return; }
@@ -176,7 +191,7 @@
       el.replaceWith(answer);
     });
     button.remove();
-    status.textContent = (live ? 'Signed electronically on ' : 'DRAFT, not signed or sent. Completed on ') + when + ' (Sydney time). Agreement version ' + form.dataset.version + '.';
+    status.textContent = (live ? 'Signed electronically on ' : 'DRAFT, not signed or sent. Completed on ') + when + ' (Sydney time). Agreement version ' + form.dataset.version + (live ? ', reference ' + order.reference : '') + '.';
     document.body.classList.add('is-done');
     document.getElementById('done-text').textContent = live
       ? 'Thank you. Your signed agreement has been received. Please save a copy for your records.'
@@ -184,6 +199,42 @@
     var done = document.getElementById('done');
     done.hidden = false;
     done.focus();
+    if (live && payOnline) preparePayment(order);
+  }
+
+  // Taken before the page is locked, because locking removes the fields.
+  function readOrder() {
+    var chosen = packages.selectedOptions[0].dataset;
+    return {
+      package: chosen.package,
+      firstWeek: chosen.firstWeek,
+      pickUpDate: start.value,
+      email: form.elements.email.value,
+      riderName: form.elements['rider-name'].value,
+      reference: form.elements['agreement-reference'].value
+    };
+  }
+
+  // The payment page opens in a new tab, so the signed copy stays open here.
+  function preparePayment(order) {
+    var text = document.getElementById('payment-text');
+    var pay = document.getElementById('pay');
+    document.getElementById('payment').hidden = false;
+    fetch('/api/payment', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(order) })
+      .then(function (res) { return res.json(); })
+      .then(function (result) {
+        if (!result.url) throw new Error(result.error);
+        try { localStorage.setItem('melita-payment', JSON.stringify({ url: result.url, at: Date.now() })); } catch (e) { /* storage is off */ }
+        pay.href = result.url;
+        pay.textContent = 'Pay $' + order.firstWeek + ' securely with Stripe';
+        pay.hidden = false;
+        text.textContent = 'Your card is saved for the weekly fee, as set out in clause 5. The payment page opens in a new tab and stays available for 24 hours.';
+      })
+      .catch(function (error) {
+        text.textContent = error.message === 'launch-full'
+          ? 'The last launch offer place has just been taken, so no payment has been requested. We will contact you to discuss your options.'
+          : 'Online payment is not available at the moment. Your agreement is safe, and we will contact you to arrange payment.';
+      });
   }
 
   form.dataset.version = form.elements['agreement-version'].value;
@@ -210,6 +261,11 @@
       return;
     }
     var signedAt = new Date();
+    // Links the agreement in Netlify to the payment in Stripe.
+    if (!form.elements['agreement-reference'].value) {
+      form.elements['agreement-reference'].value = 'MB-' + crypto.randomUUID().slice(0, 8).toUpperCase();
+    }
+    var order = readOrder();
     var label = button.textContent;
     button.disabled = true;
     button.textContent = live ? 'Sending…' : 'Checking…';
@@ -217,7 +273,7 @@
 
     prepareFiles()
       .then(function (files) {
-        return (live ? send(signedAt, files) : Promise.resolve()).then(function () { finish(signedAt, files); });
+        return (live ? send(signedAt, files) : Promise.resolve()).then(function () { finish(signedAt, files, order); });
       })
       .catch(function (error) {
         button.disabled = false;
