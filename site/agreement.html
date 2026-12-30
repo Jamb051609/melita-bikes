@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-bike rental agreement | Melita Bikes</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/agreement.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner wrap">
+    <a href="/" class="logo"><img src="/img/logo-red.png" alt="Melita Bikes" width="114" height="24"></a>
+  </div>
+</header>
+
+<main class="agreement">
+  <h1>E-bike rental agreement</h1>
+  <p>This agreement is between <strong><span data-setting="legalName">[LEGAL NAME OF ABN HOLDER]</span> trading as Melita Bikes</strong>, ABN 83 752 643 763 (“Melita Bikes”, “we”, “us”, “our”), and the rider named below (“you”, “your”). It is made up of the Hire Details, the Terms and Conditions, the Authorities and Signatures, and the Condition Report.</p>
+  <p>Please read all of it before signing. Ask us about anything that is unclear.</p>
+
+  <p class="draft-banner" id="draft-banner" hidden><strong>Draft for review. Not for signing.</strong> You can try the form, but nothing you enter is sent or stored. Please use made-up details.</p>
+  <noscript><p class="draft-banner">This form needs JavaScript. Please turn it on, or ask us for a paper copy.</p></noscript>
+
+  <section class="done" id="done" tabindex="-1" hidden>
+    <h2>Agreement complete</h2>
+    <p id="done-text"></p>
+    <button type="button" class="btn btn-red" id="print">Print or save as PDF</button>
+  </section>
+
+  <!-- data-netlify: Netlify reads the field names from this HTML when the site deploys, so every field must be here. -->
+  <form id="agreement-form" name="rental-agreement" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="rental-agreement">
+    <input type="hidden" name="agreement-version" value="2026-12-30">
+    <!-- Filled in by agreement.js at signing, so each record shows the terms that applied. -->
+    <input type="hidden" name="signed-at">
+    <input type="hidden" name="legal-name">
+    <input type="hidden" name="bike-value">
+    <input type="hidden" name="first-week-fee">
+    <input type="hidden" name="weekly-fee">
+    <input type="hidden" name="bond">
+    <p class="visually-hidden" aria-hidden="true">
+      <label>Leave this field empty<input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
+    </p>
+
+    <fieldset>
+      <legend>1. Your details</legend>
+      <div class="fields">
+        <label class="wide">Full legal name<input name="rider-name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Phone number<input type="tel" name="phone" autocomplete="tel" required></label>
+        <label class="wide">Home address<input name="address" autocomplete="street-address" required></label>
+        <label>Date of birth<input type="date" name="date-of-birth" autocomplete="bday" required></label>
+      </div>
+      <h3>Identification</h3>
+      <p class="hint">Attach a clear photo or PDF of each. Please also bring the originals to pick-up.</p>
+      <div class="fields">
+        <label>ID 1: government photo ID<input type="file" name="id-1" accept="image/jpeg,image/png,application/pdf" required><small>Driver licence or passport</small></label>
+        <label>ID 2: second ID or proof of address<input type="file" name="id-2" accept="image/jpeg,image/png,application/pdf" required><small>For example, a Medicare card, bank statement or utility bill</small></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Hire Details</legend>
+      <div class="fields">
+        <label class="wide">Rental package
+          <!-- To add or change a package, edit its text and both prices here. The fees below follow the selection. -->
+          <select name="package" id="package" required>
+            <option value="">Select a package</option>
+            <option data-first-week="49" data-weekly="49">Standard: $49 a week</option>
+            <option id="package-launch" data-first-week="29" data-weekly="49">Launch offer: $29 first week, then $49 a week</option>
+          </select>
+        </label>
+        <label>Delivery platform
+          <select name="platform" required>
+            <option value="">Select a platform</option>
+            <option>Uber Eats</option>
+            <option>DoorDash</option>
+            <option>Menulog</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label><span id="referred-label">Referred by (optional)</span><input name="referred-by" autocomplete="off" placeholder="Name of the rider who referred you"></label>
+        <label>Pick-up date (Start Date)<input type="date" name="pick-up-date" id="start-date" required></label>
+        <label>End Date (16 weeks, or earlier with 7 days’ notice)<input name="end-date" id="end-date" readonly placeholder="Set by the pick-up date"></label>
+        <label>Weekly payment day<input name="payment-day" id="payment-day" readonly placeholder="Set by the pick-up date"></label>
+      </div>
+      <dl class="fixed-terms">
+        <div><dt>First week</dt><dd id="first-week-fee" aria-live="polite">Select a package</dd></div>
+        <div><dt>Weekly Fee after the first week</dt><dd id="weekly-fee" aria-live="polite">Select a package</dd></div>
+        <div><dt>Bond</dt><dd>$<span data-setting="bond">0</span></dd></div>
+        <div><dt>Bike Value, including equipment</dt><dd>$<span data-setting="bikeValue">[BIKE VALUE]</span></dd></div>
+        <div><dt>GPS tracker fitted</dt><dd><span data-setting="gpsTracker">Yes</span></dd></div>
+        <div><dt>Equipment supplied</dt><dd>Battery, charger, lock and keys</dd></div>
+        <div><dt>Pick-up and return location</dt><dd><span data-setting="address">[STREET ADDRESS]</span>, Lane Cove NSW</dd></div>
+      </dl>
+      <p class="hint">The bike’s model, serial numbers and condition are recorded with you at pick-up, in the Condition Report. All prices are in Australian dollars and include GST if it applies.</p>
+    </fieldset>
+
+    <section aria-labelledby="terms-title">
+      <h2 id="terms-title">3. Terms and Conditions</h2>
+      <div class="terms" tabindex="0" role="region" aria-labelledby="terms-title">
+        <h3>1. Hire period</h3>
+        <p>1.1 The hire starts on the Start Date, once you have signed this agreement, paid the first week and collected the Bike.</p>
+        <p>1.2 The hire is for a fixed period that finishes on the End Date, unless it ends earlier under clause 13 or 14. It does not renew automatically.</p>
+        <p>1.3 If you wish to keep hiring after the End Date, you and we must sign a new agreement before that date.</p>
+        <p>1.4 There is no minimum hire period and no early termination fee.</p>
+        <h3>2. The Bike and ownership</h3>
+        <p>2.1 We own the Bike at all times. You have the right to use it during the hire, but no right or obligation to buy it.</p>
+        <p>2.2 You must not sell, lend, sub-hire, pawn or give away the Bike, or use it as security for a debt.</p>
+        <p>2.3 You must not remove or cover any serial number, label, compliance mark or Melita Bikes branding.</p>
+        <p>2.4 You and we will complete the Condition Report at pick-up. You may note any fault or damage on it and take your own photos. You are not responsible for damage that existed before the hire.</p>
+        <h3>3. Who may hire and ride</h3>
+        <p>3.1 You confirm that you are 18 or over, that the details you have given us are correct, that you can ride the Bike safely, and that you are hiring it mainly for delivery work.</p>
+        <p>3.2 Only you may ride the Bike.</p>
+        <p>3.3 You must tell us within 2 Business Days if your address, mobile number, email or payment card changes.</p>
+        <h3>4. Weekly Fee</h3>
+        <p>4.1 You must pay the first week at pick-up and the Weekly Fee in advance on the weekly payment day shown in the Hire Details.</p>
+        <p>4.2 The Weekly Fee stays the same until the End Date.</p>
+        <p>4.3 The Weekly Fee includes the Bike, battery, charger, lock, and the servicing and repairs described in clause 9.</p>
+        <p>4.4 If the hire ends part-way through a week you have paid for, we will refund the unused days within 10 Business Days after the Bike is returned. We may first deduct any amount you owe under this agreement, after giving you an itemised statement.</p>
+        <h3>5. Payment by saved card</h3>
+        <p>5.1 You authorise us to save your payment card with our payment provider, Stripe, and to charge it without you being present for:</p>
+        <ul>
+          <li>the Weekly Fee, each week on the weekly payment day, until the hire ends;</li>
+          <li>an unpaid Weekly Fee, when we retry a failed payment; and</li>
+          <li>any other amount you owe under clause 7, 8, 9, 11 or 12, but only after we follow clause 5.2.</li>
+        </ul>
+        <p>5.2 Before charging any amount other than a Weekly Fee, we will send you a written notice that sets out the amount, how it was calculated and the supporting evidence, such as photos, a repair quote or invoice. You will have 5 Business Days to respond.</p>
+        <p>5.3 If you dispute the amount within that time, we will charge only the part you accept until the dispute is resolved under clause 18.</p>
+        <p>5.4 The most we may charge under clause 5.2 for loss of, or damage to, the Bike is the Bike Value.</p>
+        <p>5.5 You may withdraw this authority at any time by written notice. If you do, you must arrange another payment method we accept or return the Bike. You must still pay any amount already owing.</p>
+        <p>5.6 We do not store your full card details. This clause does not affect your right to dispute a charge with your bank.</p>
+        <h3>6. Bond</h3>
+        <p>6.1 A bond applies only if an amount above $0 is shown in the Hire Details.</p>
+        <p>6.2 We may use the bond only for amounts you owe under this agreement, after giving you an itemised written notice and 5 Business Days to respond.</p>
+        <p>6.3 We will refund the balance within 10 Business Days after the Bike is returned.</p>
+        <h3>7. Missed payments</h3>
+        <p>7.1 If a payment fails, we will tell you and may try the card again. Please contact us promptly if you are having difficulty paying.</p>
+        <p>7.2 We do not charge a late fee. We may recover the actual fee our payment provider or bank charges us because the payment failed.</p>
+        <p>7.3 If a payment is still unpaid 7 days after we notify you, we may end the hire under clause 14.</p>
+        <p>7.4 If an amount you owe remains unpaid, we may refer it to a debt collector or lawyer. You must pay the reasonable costs of recovery that a court or tribunal orders, or that you agree to.</p>
+        <h3>8. Using the Bike</h3>
+        <p>8.1 You may use the Bike for food and parcel delivery and for incidental personal travel within <span data-setting="permittedArea">[PERMITTED AREA]</span>.</p>
+        <p>8.2 You must:</p>
+        <ul>
+          <li>follow all road rules and laws that apply to e-bikes, and wear an approved helmet;</li>
+          <li>check the brakes, tyres, lights and battery before each ride, and stop riding if the Bike seems unsafe;</li>
+          <li>follow the safety and charging instructions we give you; and</li>
+          <li>charge the battery only with the charger supplied, and never charge a damaged, wet or swollen battery.</li>
+        </ul>
+        <p>8.3 You must not:</p>
+        <ul>
+          <li>ride under the influence of alcohol or drugs;</li>
+          <li>carry a passenger, tow anything, or exceed the maximum load of <span data-setting="maxLoadKg">[LOAD]</span> kg;</li>
+          <li>race, or ride off-road or in a reckless way;</li>
+          <li>change the motor, controller, speed limit, battery or any other part of the Bike; or</li>
+          <li>use the Bike for anything unlawful.</li>
+        </ul>
+        <p>8.4 You are responsible for fines and penalties caused by how you use or park the Bike. You are not responsible for a fine caused by the Bike not being legal when we supplied it.</p>
+        <h3>9. Servicing and repairs</h3>
+        <p>9.1 Routine servicing, and repairs needed because of fair wear and tear, ordinary punctures or a fault in the Bike, are included in the Weekly Fee.</p>
+        <p>9.2 You must bring the Bike in for servicing within 7 days after we ask you to.</p>
+        <p>9.3 You must tell us about any fault or damage as soon as you can. Only we, or a repairer we approve, may repair the Bike.</p>
+        <p>9.4 We will provide a spare bike while yours is being repaired. If we cannot provide one by the next Business Day, the Weekly Fee stops from the time you gave us the Bike until you receive it back or receive a spare. This agreement applies to the spare bike.</p>
+        <p>9.5 Clause 9.4 does not reduce the Weekly Fee if the repair is needed because you breached this agreement.</p>
+        <p>9.6 You must pay the reasonable cost of repairing damage caused by your negligence, misuse or breach of this agreement, and of replacing keys, lock, charger or other equipment you lose. You do not pay for fair wear and tear.</p>
+        <h3>10. Security</h3>
+        <p>10.1 Whenever you leave the Bike unattended, you must lock the frame to a fixed object with the lock supplied and take the keys with you.</p>
+        <p>10.2 Overnight, you must keep the Bike in a locked building or enclosed private area, or lock it as described in clause 10.1 if neither is available.</p>
+        <h3>11. Loss, theft and accidents</h3>
+        <p>11.1 If the Bike is stolen or missing, you must:</p>
+        <ul>
+          <li>tell us immediately, so that we can use the GPS tracker to help locate it;</li>
+          <li>report it to NSW Police within 24 hours and give us the report number; and</li>
+          <li>return the keys, charger and any other equipment you still have within 2 Business Days.</li>
+        </ul>
+        <p>11.2 If the Bike is in an accident, you must stop, give help and exchange details as the law requires, and send us a written description and photos within 24 hours, or as soon as you reasonably can if you are injured.</p>
+        <p>11.3 <strong>If the Bike is lost or stolen during the hire, you must pay our actual loss, even if you locked it and were not at fault.</strong> Our actual loss is the reasonable cost of replacing the Bike and equipment with items of similar age and condition. It is never more than the Bike Value.</p>
+        <p>11.4 You do not pay for loss or damage to the extent that we caused it, or that a fault in the Bike caused it.</p>
+        <p>11.5 The Weekly Fee stops on the day you report the theft to us and to NSW Police.</p>
+        <p>11.6 If we recover the Bike after you have paid for it, we will refund what you paid within 10 Business Days, less any reasonable repair and recovery costs you are responsible for.</p>
+        <h3>12. Returning the Bike</h3>
+        <p>12.1 You must return the Bike and all equipment to the return location by the End Date, or by the earlier date on which the hire ends. The Bike must be in the condition recorded in the Condition Report, apart from fair wear and tear.</p>
+        <p>12.2 We will inspect the Bike with you at return where possible, and give you a written receipt.</p>
+        <p>12.3 If you do not return the Bike on time, you must pay the Weekly Fee, worked out daily, until the earliest of the day you return it, the day we recover it and the day we charge you for its loss.</p>
+        <p>12.4 If the Bike is overdue, we will send you a written demand to return it within 3 Business Days. If you do not return it or agree a return time with us, we may do any of the following:</p>
+        <ul>
+          <li>use the GPS tracker to locate it;</li>
+          <li>collect it from a public place, or from private property with permission or as the law allows;</li>
+          <li>report the matter to NSW Police;</li>
+          <li>recover the reasonable cost of collecting it; and</li>
+          <li>treat the Bike as lost, and charge our actual loss up to the Bike Value after giving notice under clause 5.2.</li>
+        </ul>
+        <p>12.5 We will not enter your home without permission, use force or threaten you. Clause 11.6 applies if the Bike is recovered after you have paid for it.</p>
+        <h3>13. Ending the hire with notice</h3>
+        <p>13.1 You may end the hire at any time by giving us 7 days’ written notice.</p>
+        <p>13.2 We may end the hire by giving you 7 days’ written notice.</p>
+        <p>13.3 You may end the hire immediately if the Bike is unsafe or not as described and we do not repair or replace it within a reasonable time. Clause 4.4 then applies to any unused days.</p>
+        <h3>14. Ending the hire for a serious breach</h3>
+        <p>14.1 We may end the hire immediately by written notice if you:</p>
+        <ul>
+          <li>have not paid an amount within 7 days after we notified you that it was overdue;</li>
+          <li>gave us false identity or payment details;</li>
+          <li>let another person ride the Bike, or tried to sell or part with it;</li>
+          <li>modified the Bike, or removed or interfered with the GPS tracker;</li>
+          <li>used the Bike dangerously or unlawfully; or</li>
+          <li>committed another serious breach that cannot be fixed, or that you did not fix within 3 Business Days after we asked you to.</li>
+        </ul>
+        <p>14.2 You must return the Bike within 1 Business Day after we end the hire under this clause.</p>
+        <h3>15. Responsibility for claims by others</h3>
+        <p>15.1 You are responsible for injury to other people, or damage to their property, to the extent your negligence, unlawful act or breach of this agreement caused it.</p>
+        <p>15.2 If another person claims against us for that injury or damage, you must reimburse our reasonable loss. The amount is reduced to the extent that we, or a fault in the Bike, contributed.</p>
+        <p>15.3 <strong>We do not provide insurance for you.</strong> The Weekly Fee does not include personal injury, public liability, theft or property insurance. We recommend that you hold your own public liability and personal accident insurance, and check what your delivery platform provides.</p>
+        <h3>16. Your consumer rights and our responsibility</h3>
+        <p>16.1 Our goods and services come with guarantees that cannot be excluded under the Australian Consumer Law. Nothing in this agreement excludes, restricts or changes those guarantees or your remedies.</p>
+        <p>16.2 We will supply the Bike safe, roadworthy, legal for use on NSW roads, and with the product and safety information that NSW law requires.</p>
+        <p>16.3 Subject to clause 16.1, neither you nor we are responsible for loss the other could reasonably have avoided, or loss that was not reasonably foreseeable when this agreement was signed.</p>
+        <p>16.4 Neither you nor we are in breach because of an event beyond reasonable control, provided the affected party tells the other promptly. This does not excuse payment for time you had use of the Bike.</p>
+        <h3>17. GPS tracking and privacy</h3>
+        <p>17.1 <strong>If the Hire Details say a tracker is fitted, the Bike contains a GPS tracker that records its location at all times, including when you are not working.</strong> The tracker may not be visible.</p>
+        <p>17.2 We will use location data only to:</p>
+        <ul>
+          <li>find the Bike if it is lost, stolen, overdue or involved in an emergency;</li>
+          <li>check whether it has left the permitted area; and</li>
+          <li>work out the distance travelled for servicing.</li>
+        </ul>
+        <p>17.3 We will not use location data to monitor your work performance or sell it to anyone. We may share it with NSW Police, our tracking provider, an insurer, a court or tribunal, or a person helping us recover the Bike, where reasonably needed for those purposes.</p>
+        <p>17.4 We will delete routine location data after <span data-setting="trackerDays">[NUMBER]</span> days, unless we need it for an incident, dispute or legal requirement.</p>
+        <p>17.5 You consent to this tracking by accepting the tracking consent below. You may withdraw consent in writing. If you do, the hire ends and you must return the Bike within 1 Business Day. Your consent continues until the Bike is returned.</p>
+        <p>17.6 You must not remove, block or interfere with the tracker.</p>
+        <p>17.7 We collect your personal information to manage the hire, take payment, meet legal requirements and recover the Bike. We handle it as described in our privacy policy at <span data-setting="privacyUrl">[PRIVACY POLICY LINK]</span>. You may ask to see or correct it at any time.</p>
+        <h3>18. Complaints and disputes</h3>
+        <p>18.1 Please send complaints to contact@melitabikes.com. We will reply within 5 Business Days, and both of us will try in good faith to resolve the matter within 20 Business Days.</p>
+        <p>18.2 If we cannot resolve it, either of us may propose mediation, contact NSW Fair Trading, or apply to the NSW Civil and Administrative Tribunal or a court.</p>
+        <p>18.3 Nothing in this clause stops either of us seeking urgent orders or exercising a legal right at any time.</p>
+        <h3>19. Notices</h3>
+        <p>19.1 Notices must be in writing. We may send them to your email, mobile or home address in the Hire Details. You may send them to contact@melitabikes.com.</p>
+        <p>19.2 An email or SMS is received when it is sent, unless the sender is told it was not delivered. If it is sent after 5 pm or on a day that is not a Business Day, it is received at 9 am on the next Business Day.</p>
+        <h3>20. General</h3>
+        <p>20.1 This agreement can be changed only if you and we both agree in writing.</p>
+        <p>20.2 You may not transfer this agreement to another person without our written consent, which we will not unreasonably withhold. We may transfer it to a buyer of our business if your rights are not reduced.</p>
+        <p>20.3 Nothing in this agreement makes you our employee, contractor or agent.</p>
+        <p>20.4 If part of this agreement cannot be enforced, the rest continues.</p>
+        <p>20.5 We may register our interest in the Bike on the Personal Property Securities Register at our own cost.</p>
+        <p>20.6 The laws of New South Wales apply. The courts and tribunals of New South Wales may deal with any dispute.</p>
+        <p>20.7 You and we may sign electronically and in separate copies.</p>
+        <h3>21. Meanings</h3>
+        <p><strong>Australian Consumer Law</strong> means Schedule 2 of the <em>Competition and Consumer Act 2010</em> (Cth).</p>
+        <p><strong>Bike</strong> means the e-bike in the Hire Details, with its battery, tracker and supplied equipment, and any spare bike we provide.</p>
+        <p><strong>Bike Value</strong> means the value shown in the Hire Details, being our reasonable estimate of the value of the Bike and equipment at the Start Date.</p>
+        <p><strong>Business Day</strong> means a day other than a Saturday, Sunday or public holiday in Sydney.</p>
+        <p>Other capitalised terms have the meaning given in the Hire Details.</p>
+      </div>
+    </section>
+
+    <fieldset>
+      <legend>4. Authorities and Signatures</legend>
+      <p class="hint">Each authority is separate. Tick each box only if you agree to it.</p>
+      <div class="consent">
+        <h3>Card authority</h3>
+        <p>I authorise Melita Bikes to save my card with Stripe and charge it when I am not present, as set out in clause 5. This covers the Weekly Fee each week and, after an itemised notice and 5 Business Days to respond, the other amounts listed in clause 5.1, such as repair costs, fines, recovery costs and the actual loss of the Bike up to the limit in clause 5.4.</p>
+        <p class="hint">Do not enter card details on this page. Your card is saved separately through Stripe.</p>
+        <label class="check"><input type="checkbox" name="card-authority" value="Yes" required><span>I agree to the card authority.</span></label>
+      </div>
+      <div class="consent" id="gps-consent">
+        <h3>GPS tracking consent</h3>
+        <p>I understand that the Bike contains a GPS tracker that may not be visible and that records its location at all times. I consent to its installation, use and maintenance as set out in clause 17, until the Bike is returned.</p>
+        <label class="check"><input type="checkbox" name="gps-consent" id="gps-agree" value="Yes" required><span>I consent to GPS tracking of the Bike.</span></label>
+      </div>
+      <div class="consent">
+        <h3>Rental agreement acceptance</h3>
+        <label class="check"><input type="checkbox" name="agreed" value="Yes" required><span>I have read and accept the rental agreement, including the Terms and Conditions, and have had the chance to ask questions. I agree to sign electronically.</span></label>
+        <h3 id="signature-title">Signature</h3>
+        <p class="hint">Sign in the box with your finger or mouse, or attach an image of your signature.</p>
+        <canvas id="signature-pad" width="1200" height="400" role="img" aria-labelledby="signature-title"></canvas>
+        <button type="button" class="link-button" id="signature-clear">Clear signature</button>
+        <label>Or attach your signature<input type="file" name="signature" id="signature-file" accept="image/jpeg,image/png"></label>
+      </div>
+    </fieldset>
+
+    <p class="form-status" id="form-status" role="status"></p>
+    <!-- Disabled until agreement.js runs, so the form cannot be sent without its checks. -->
+    <button type="submit" class="btn btn-red" id="submit" disabled>Sign agreement</button>
+
+    <!-- Shown on the completed copy only: written on the printout at pick-up. -->
+    <section class="pickup" aria-labelledby="pickup-title">
+      <h2 id="pickup-title">Condition Report</h2>
+      <p class="hint">Complete together at pick-up and return, and take photos of all sides of the Bike.</p>
+      <table>
+        <thead><tr><th scope="col">Item</th><th scope="col">At pick-up</th><th scope="col">At return</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Make, model and colour</th><td></td><td></td></tr>
+          <tr><th scope="row">Frame or serial number</th><td></td><td></td></tr>
+          <tr><th scope="row">Battery serial number</th><td></td><td></td></tr>
+          <tr><th scope="row">Original ID sighted</th><td></td><td></td></tr>
+          <tr><th scope="row">Frame, wheels and tyres</th><td></td><td></td></tr>
+          <tr><th scope="row">Brakes, lights and bell</th><td></td><td></td></tr>
+          <tr><th scope="row">Motor and display</th><td></td><td></td></tr>
+          <tr><th scope="row">Battery and charger</th><td></td><td></td></tr>
+          <tr><th scope="row">Lock and keys (number)</th><td></td><td></td></tr>
+          <tr><th scope="row">Odometer (km)</th><td></td><td></td></tr>
+          <tr><th scope="row">Existing damage or notes</th><td></td><td></td></tr>
+          <tr><th scope="row">Safety and charging information received</th><td></td><td></td></tr>
+          <tr><th scope="row">Rider signature and date</th><td></td><td></td></tr>
+          <tr><th scope="row">Melita Bikes name, signature and date</th><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </form>
+</main>
+
+<footer class="site-footer wrap">
+  <span class="footer-brand"><img src="/img/logo-red.png" alt="" width="77" height="16"> © 2026 Melita Bikes · Sydney, NSW</span>
+  <span>ABN 83 752 643 763</span>
+</footer>
+
+<script src="/agreement-settings.js"></script>
+<script src="/agreement.js"></script>
+</body>
+</html>

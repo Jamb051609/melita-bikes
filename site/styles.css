@@ -470,3 +470,12 @@ h2 {
     transform: scaleX(-1);
   }
 }
+
+/* Homepage sign-up: the original form, or the way into the online agreement once that is on. */
+html:not(.agreement-on) .if-agreement, .agreement-on .if-signup { display: none; }
+.signup-access { align-content: start; }
+.signup-access h3 { font-family: var(--display); font-size: 26px; line-height: 1.2; }
+.signup-access p { margin: 8px 0 0; }
+.signup-access ul { margin: 12px 0 0; padding-left: 22px; }
+.signup-access .btn { text-align: center; align-self: end; }
+@container (min-width: 456px) { .signup-access .signup-bike { min-height: 220px; } }
